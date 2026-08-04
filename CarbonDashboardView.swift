@@ -9,11 +9,9 @@
 import SwiftUI
 
 struct CarbonDashboardView: View {
-    /// Falls back to sample data only when no result is provided (e.g. previews).
-    /// In the real flow this comes from CarbonFootprintCalculator.calculate(profile:).
     var result: CarbonFootprintResult = CarbonSampleData.asResult
+    var personName: String? = nil
 
-    @State private var isPickingReportType = false
     @State private var pdfURL: IdentifiableURL?
 
     var body: some View {
@@ -34,7 +32,7 @@ struct CarbonDashboardView: View {
                 .padding(.bottom, 24)
             }
             .background(CarbonTokens.Color.bg.ignoresSafeArea())
-            .navigationTitle("Carbonuxis")
+            .navigationTitle("Carbon Footprint")
             .toolbarBackground(CarbonTokens.Color.bg, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
         }
@@ -44,22 +42,9 @@ struct CarbonDashboardView: View {
         }
     }
 
-    private func generateAndShare(_ type: CarbonReportType) {
-        let data = CarbonReportGenerator.generate(type: type, result: result)
-        let fileName = "Carbonuxis-\(type.rawValue.replacingOccurrences(of: " ", with: "-")).pdf"
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
-        do {
-            try data.write(to: url)
-            pdfURL = IdentifiableURL(url: url)
-        } catch {
-            // TODO: surface a user-facing error state if writing to disk fails
-            print("Failed to write report PDF: \(error)")
-        }
-    }
-
     private var generateReportButton: some View {
         Button {
-            isPickingReportType = true
+            generateAndShare()
         } label: {
             HStack {
                 Image(systemName: "doc.badge.arrow.up")
@@ -76,85 +61,23 @@ struct CarbonDashboardView: View {
             )
         }
         .buttonStyle(.plain)
-        .sheet(isPresented: $isPickingReportType) {
-            ReportTypePickerSheet { type in
-                isPickingReportType = false
-                generateAndShare(type)
-            }
-            .presentationDetents([.height(320)])
-        }
     }
-}
 
-// MARK: - Identifiable wrapper for the generated PDF's temp file URL
-
-private struct IdentifiableURL: Identifiable {
-    let url: URL
-    var id: URL { url }
-}
-
-// MARK: - Report type picker (bottom sheet)
-
-private struct ReportTypePickerSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    let onSelect: (CarbonReportType) -> Void
-
-    private let options: [(type: CarbonReportType, icon: String, subtitle: String)] = [
-        (.executive, "chart.bar.doc.horizontal", "One-page summary for leadership"),
-        (.technical,  "doc.text.magnifyingglass",  "Full methodology & calculations"),
-        (.audit,      "checkmark.seal",            "ISO 14001 / GHG Protocol evidence"),
-        (.esg,        "leaf",                      "CSRD-ready sustainability disclosure"),
-    ]
-
-    var body: some View {
-        VStack(spacing: 0) {
-            Capsule()
-                .fill(CarbonTokens.Color.stroke)
-                .frame(width: 36, height: 4)
-                .padding(.top, 10)
-                .padding(.bottom, 16)
-
-            Text("GENERATE REPORT")
-                .font(CarbonTokens.Font.cardTitle)
-                .tracking(0.8)
-                .foregroundStyle(CarbonTokens.Color.textSecondary)
-                .padding(.bottom, 12)
-
-            ForEach(options, id: \.type) { option in
-                Button {
-                    onSelect(option.type)
-                } label: {
-                    HStack(spacing: 14) {
-                        Image(systemName: option.icon)
-                            .font(.system(size: 18))
-                            .foregroundStyle(CarbonTokens.Color.carbon)
-                            .frame(width: 28)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(option.type.rawValue)
-                                .font(CarbonTokens.Font.sans(15, weight: .medium))
-                                .foregroundStyle(CarbonTokens.Color.textPrimary)
-                            Text(option.subtitle)
-                                .font(CarbonTokens.Font.caption)
-                                .foregroundStyle(CarbonTokens.Color.textTertiary)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(CarbonTokens.Color.textTertiary)
-                    }
-                    .padding(.vertical, 10)
-                }
-                .buttonStyle(.plain)
-
-                if option.type != options.last?.type {
-                    Divider().background(CarbonTokens.Color.stroke)
-                }
+    private func generateAndShare() {
+        let (data, verification) = CarbonReportGenerator.generateCarbonReport(result: result, personName: personName)
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(verification.code).pdf")
+        do {
+            try data.write(to: url)
+            pdfURL = IdentifiableURL(url: url)
+            Task {
+                await ENODEUSReportVerificationService().register(verification, summary: [
+                    "score": result.score.value,
+                    "totalTons": result.totalTons,
+                ])
             }
-            Spacer()
+        } catch {
+            print("Failed to write Carbon report PDF: \(error)")
         }
-        .padding(.horizontal, 20)
-        .background(CarbonTokens.Color.surface.ignoresSafeArea())
-        .presentationBackground(CarbonTokens.Color.surface)
     }
 }
 

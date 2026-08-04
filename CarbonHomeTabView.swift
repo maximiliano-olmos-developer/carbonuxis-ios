@@ -2,8 +2,7 @@
 //  CarbonHomeTabView.swift
 //  Carbonuxis
 //
-//  Home for the Personal flow once both pillars are onboarded. Waste will
-//  join as a third tab when that module is built.
+//  Home for the Personal flow once all three pillars are onboarded.
 //
 
 import SwiftUI
@@ -11,6 +10,7 @@ import SwiftUI
 struct CarbonHomeTabView: View {
     let carbonResult: CarbonFootprintResult
     let waterResult: WaterFootprintResult
+    let wasteResult: WasteFootprintResult
 
     var body: some View {
         TabView {
@@ -23,6 +23,11 @@ struct CarbonHomeTabView: View {
                 .tabItem {
                     Label("Water", systemImage: "drop.fill")
                 }
+
+            WasteDashboardView(result: wasteResult)
+                .tabItem {
+                    Label("Waste", systemImage: "arrow.3.trianglepath")
+                }
         }
         .tint(CarbonTokens.Color.carbon)
         .preferredColorScheme(.dark)
@@ -30,5 +35,9 @@ struct CarbonHomeTabView: View {
 }
 
 #Preview {
-    CarbonHomeTabView(carbonResult: CarbonSampleData.asResult, waterResult: WaterSampleData.asResult)
+    CarbonHomeTabView(
+        carbonResult: CarbonSampleData.asResult,
+        waterResult: WaterSampleData.asResult,
+        wasteResult: WasteSampleData.asResult
+    )
 }

@@ -7,6 +7,9 @@ import SwiftUI
 
 struct WaterDashboardView: View {
     var result: WaterFootprintResult = WaterSampleData.asResult
+    var personName: String? = nil
+
+    @State private var pdfURL: IdentifiableURL?
 
     var body: some View {
         NavigationStack {
@@ -18,6 +21,9 @@ struct WaterDashboardView: View {
                     sourcesCard
                     AIInsightCard(insight: result.insight)
                     RoadmapTimelineCard(years: result.roadmap)
+
+                    generateReportButton
+                        .padding(.top, 4)
                 }
                 .padding(16)
                 .padding(.bottom, 24)
@@ -28,6 +34,47 @@ struct WaterDashboardView: View {
             .toolbarColorScheme(.dark, for: .navigationBar)
         }
         .preferredColorScheme(.dark)
+        .sheet(item: $pdfURL) { identifiable in
+            ShareSheet(items: [identifiable.url])
+        }
+    }
+
+    private var generateReportButton: some View {
+        Button {
+            generateAndShare()
+        } label: {
+            HStack {
+                Image(systemName: "doc.badge.arrow.up")
+                Text("GENERATE REPORT")
+                    .tracking(0.6)
+            }
+            .font(CarbonTokens.Font.sans(15, weight: .semibold))
+            .foregroundStyle(CarbonTokens.Color.bg)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 15)
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(CarbonTokens.Color.water)
+            )
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func generateAndShare() {
+        let (data, verification) = CarbonReportGenerator.generateWaterReport(result: result, personName: personName)
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(verification.code).pdf")
+        do {
+            try data.write(to: url)
+            pdfURL = IdentifiableURL(url: url)
+            Task {
+                await ENODEUSReportVerificationService().register(verification, summary: [
+                    "score": result.score.value,
+                    "litersPerDay": result.totalLitersPerDay,
+                ])
+            }
+        } catch {
+            print("Failed to write Water report PDF: \(error)")
+        }
     }
 
     // MARK: - Score ring (water-blue variant of CarbonScoreCard)
@@ -111,7 +158,6 @@ struct WaterDashboardView: View {
                             )
                             .frame(width: geo.size.width * CGFloat(ratio), height: 10)
 
-                        // average marker
                         let markerRatio = min(result.averageLitersPerDay / (result.averageLitersPerDay * 1.4), 1.0)
                         Rectangle()
                             .fill(CarbonTokens.Color.textTertiary)
@@ -151,7 +197,7 @@ struct WaterDashboardView: View {
         }
     }
 
-    // MARK: - Sources donut (reuses the carbon donut chart component)
+    // MARK: - Sources donut
 
     private var sourcesCard: some View {
         CarbonCard {

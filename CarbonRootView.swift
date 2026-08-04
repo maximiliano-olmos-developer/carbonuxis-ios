@@ -2,10 +2,10 @@
 //  CarbonRootView.swift
 //  Carbonuxis
 //
-//  Flow: Welcome (Personal/Business) → Personal: Carbon questionnaire → Water
-//  questionnaire → tabbed home (Carbon + Water). Business: company questionnaire
-//  → dashboard. Returning users skip straight to the tabbed home / dashboard
-//  using what's saved locally.
+//  Flow: Welcome (Personal/Business) → Personal: Carbon → Water → Waste
+//  questionnaires → tabbed home (Carbon + Water + Waste). Business: company
+//  questionnaire → dashboard. Returning users skip straight to whatever's
+//  next using what's saved locally.
 //
 //  Persistence here is intentionally minimal (UserDefaults + JSON) so the
 //  flow works end-to-end today. Swap CarbonProfileStore for a Firestore-backed
@@ -19,12 +19,14 @@ struct CarbonRootView: View {
 
     @State private var savedPersonalProfile: UserCarbonProfile? = CarbonProfileStore.loadPersonal()
     @State private var savedWaterProfile: UserWaterProfile? = CarbonProfileStore.loadWater()
+    @State private var savedWasteProfile: UserWasteProfile? = CarbonProfileStore.loadWaste()
     @State private var savedCompanyProfile: CompanyCarbonProfile? = CarbonProfileStore.loadCompany()
 
-    // Personal flow: carbon result is computed first; water questionnaire
-    // only runs once carbon is done, then both feed the tabbed home.
+    // Personal flow: pillars resolve in order (carbon → water → waste), then
+    // all three feed the tabbed home.
     @State private var carbonResult: CarbonFootprintResult?
     @State private var waterResult: WaterFootprintResult?
+    @State private var wasteResult: WasteFootprintResult?
 
     // Business flow result
     @State private var businessResult: CarbonFootprintResult?
@@ -59,6 +61,9 @@ struct CarbonRootView: View {
                 if let savedWaterProfile, let savedPersonalProfile {
                     waterResult = WaterFootprintCalculator.calculate(waterProfile: savedWaterProfile, carbonProfile: savedPersonalProfile)
                 }
+                if let savedWasteProfile {
+                    wasteResult = WasteFootprintCalculator.calculate(savedWasteProfile)
+                }
             case .business:
                 if let savedCompanyProfile {
                     businessResult = CarbonBusinessFootprintCalculator.calculate(savedCompanyProfile)
@@ -73,10 +78,18 @@ struct CarbonRootView: View {
 
     @ViewBuilder
     private var personalFlow: some View {
-        if let carbonResult, let waterResult {
-            CarbonHomeTabView(carbonResult: carbonResult, waterResult: waterResult)
+        if let carbonResult, let waterResult, let wasteResult {
+            CarbonHomeTabView(carbonResult: carbonResult, waterResult: waterResult, wasteResult: wasteResult)
+        } else if carbonResult != nil, waterResult != nil {
+            // Carbon + water done, waste not yet.
+            WasteQuestionnaireView { profile in
+                CarbonProfileStore.saveWaste(profile)
+                withAnimation(.easeInOut(duration: 0.3)) {
+                    wasteResult = WasteFootprintCalculator.calculate(profile)
+                }
+            }
         } else if carbonResult != nil {
-            // Carbon done, water not yet — ask water questions next.
+            // Carbon done, water not yet.
             WaterQuestionnaireView { profile in
                 CarbonProfileStore.saveWater(profile)
                 withAnimation(.easeInOut(duration: 0.3)) {
@@ -118,6 +131,7 @@ struct CarbonRootView: View {
 private struct CarbonProfileStore {
     private static let personalKey = "carbonuxis.userProfile"
     private static let waterKey = "carbonuxis.waterProfile"
+    private static let wasteKey = "carbonuxis.wasteProfile"
     private static let companyKey = "carbonuxis.companyProfile"
     private static let modeKey = "carbonuxis.userMode"
 
@@ -142,6 +156,19 @@ private struct CarbonProfileStore {
     static func loadWater() -> UserWaterProfile? {
         guard let data = UserDefaults.standard.data(forKey: waterKey),
               let profile = try? JSONDecoder().decode(UserWaterProfile.self, from: data) else {
+            return nil
+        }
+        return profile
+    }
+
+    static func saveWaste(_ profile: UserWasteProfile) {
+        guard let data = try? JSONEncoder().encode(profile) else { return }
+        UserDefaults.standard.set(data, forKey: wasteKey)
+    }
+
+    static func loadWaste() -> UserWasteProfile? {
+        guard let data = UserDefaults.standard.data(forKey: wasteKey),
+              let profile = try? JSONDecoder().decode(UserWasteProfile.self, from: data) else {
             return nil
         }
         return profile
@@ -172,6 +199,7 @@ private struct CarbonProfileStore {
     static func clear() {
         UserDefaults.standard.removeObject(forKey: personalKey)
         UserDefaults.standard.removeObject(forKey: waterKey)
+        UserDefaults.standard.removeObject(forKey: wasteKey)
         UserDefaults.standard.removeObject(forKey: companyKey)
         UserDefaults.standard.removeObject(forKey: modeKey)
     }
