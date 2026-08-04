@@ -11,20 +11,21 @@ struct CarbonHomeTabView: View {
     let carbonResult: CarbonFootprintResult
     let waterResult: WaterFootprintResult
     let wasteResult: WasteFootprintResult
+    var onOpenSettings: (() -> Void)? = nil
 
     var body: some View {
         TabView {
-            CarbonDashboardView(result: carbonResult)
+            CarbonDashboardView(result: carbonResult, onOpenSettings: onOpenSettings)
                 .tabItem {
                     Label("Carbon", systemImage: "leaf.fill")
                 }
 
-            WaterDashboardView(result: waterResult)
+            WaterDashboardView(result: waterResult, onOpenSettings: onOpenSettings)
                 .tabItem {
                     Label("Water", systemImage: "drop.fill")
                 }
 
-            WasteDashboardView(result: wasteResult)
+            WasteDashboardView(result: wasteResult, onOpenSettings: onOpenSettings)
                 .tabItem {
                     Label("Waste", systemImage: "arrow.3.trianglepath")
                 }

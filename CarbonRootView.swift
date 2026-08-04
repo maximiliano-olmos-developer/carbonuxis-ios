@@ -5,7 +5,8 @@
 //  Flow: Welcome (Personal/Business) → Personal: Carbon → Water → Waste
 //  questionnaires → tabbed home (Carbon + Water + Waste). Business: company
 //  questionnaire → dashboard. Returning users skip straight to whatever's
-//  next using what's saved locally.
+//  next using what's saved locally. A gear icon on every dashboard opens
+//  Settings, which can retake any questionnaire or switch account type.
 //
 //  Persistence here is intentionally minimal (UserDefaults + JSON) so the
 //  flow works end-to-end today. Swap CarbonProfileStore for a Firestore-backed
@@ -22,24 +23,21 @@ struct CarbonRootView: View {
     @State private var savedWasteProfile: UserWasteProfile? = CarbonProfileStore.loadWaste()
     @State private var savedCompanyProfile: CompanyCarbonProfile? = CarbonProfileStore.loadCompany()
 
-    // Personal flow: pillars resolve in order (carbon → water → waste), then
-    // all three feed the tabbed home.
     @State private var carbonResult: CarbonFootprintResult?
     @State private var waterResult: WaterFootprintResult?
     @State private var wasteResult: WasteFootprintResult?
-
-    // Business flow result
     @State private var businessResult: CarbonFootprintResult?
+
+    @State private var isShowingSettings = false
 
     var body: some View {
         Group {
             switch mode {
             case .none:
                 CarbonWelcomeView { chosen in
+                    mode = chosen
                     CarbonProfileStore.saveMode(chosen)
-                    withAnimation(.easeInOut(duration: 0.3)) {
-                        mode = chosen
-                    }
+                    syncResults()
                 }
                 .transition(.opacity)
 
@@ -52,24 +50,17 @@ struct CarbonRootView: View {
                     .transition(.opacity)
             }
         }
-        .onAppear {
-            switch mode {
-            case .personal:
-                if let savedPersonalProfile {
-                    carbonResult = CarbonFootprintCalculator.calculate(savedPersonalProfile)
-                }
-                if let savedWaterProfile, let savedPersonalProfile {
-                    waterResult = WaterFootprintCalculator.calculate(waterProfile: savedWaterProfile, carbonProfile: savedPersonalProfile)
-                }
-                if let savedWasteProfile {
-                    wasteResult = WasteFootprintCalculator.calculate(savedWasteProfile)
-                }
-            case .business:
-                if let savedCompanyProfile {
-                    businessResult = CarbonBusinessFootprintCalculator.calculate(savedCompanyProfile)
-                }
-            case .none:
-                break
+        .onAppear { syncResults() }
+        .sheet(isPresented: $isShowingSettings) {
+            if let mode {
+                CarbonSettingsView(
+                    mode: mode,
+                    onRetakeCarbon: retakeCarbon,
+                    onRetakeWater: mode == .personal ? retakeWater : nil,
+                    onRetakeWaste: mode == .personal ? retakeWaste : nil,
+                    onRetakeCompany: mode == .business ? retakeCompany : nil,
+                    onSwitchMode: { switchMode(to: mode == .personal ? .business : .personal) }
+                )
             }
         }
     }
@@ -79,18 +70,23 @@ struct CarbonRootView: View {
     @ViewBuilder
     private var personalFlow: some View {
         if let carbonResult, let waterResult, let wasteResult {
-            CarbonHomeTabView(carbonResult: carbonResult, waterResult: waterResult, wasteResult: wasteResult)
+            CarbonHomeTabView(
+                carbonResult: carbonResult,
+                waterResult: waterResult,
+                wasteResult: wasteResult,
+                onOpenSettings: { isShowingSettings = true }
+            )
         } else if carbonResult != nil, waterResult != nil {
-            // Carbon + water done, waste not yet.
             WasteQuestionnaireView { profile in
+                savedWasteProfile = profile
                 CarbonProfileStore.saveWaste(profile)
                 withAnimation(.easeInOut(duration: 0.3)) {
                     wasteResult = WasteFootprintCalculator.calculate(profile)
                 }
             }
         } else if carbonResult != nil {
-            // Carbon done, water not yet.
             WaterQuestionnaireView { profile in
+                savedWaterProfile = profile
                 CarbonProfileStore.saveWater(profile)
                 withAnimation(.easeInOut(duration: 0.3)) {
                     if let savedPersonalProfile {
@@ -100,8 +96,8 @@ struct CarbonRootView: View {
             }
         } else {
             CarbonQuestionnaireView { profile in
-                CarbonProfileStore.savePersonal(profile)
                 savedPersonalProfile = profile
+                CarbonProfileStore.savePersonal(profile)
                 withAnimation(.easeInOut(duration: 0.3)) {
                     carbonResult = CarbonFootprintCalculator.calculate(profile)
                 }
@@ -114,14 +110,69 @@ struct CarbonRootView: View {
     @ViewBuilder
     private var businessFlow: some View {
         if let businessResult {
-            CarbonDashboardView(result: businessResult)
+            CarbonDashboardView(result: businessResult, onOpenSettings: { isShowingSettings = true })
         } else {
             CarbonBusinessQuestionnaireView { profile in
+                savedCompanyProfile = profile
                 CarbonProfileStore.saveCompany(profile)
                 withAnimation(.easeInOut(duration: 0.3)) {
                     businessResult = CarbonBusinessFootprintCalculator.calculate(profile)
                 }
             }
+        }
+    }
+
+    // MARK: - Settings actions
+
+    private func retakeCarbon() {
+        carbonResult = nil
+        waterResult = nil
+        savedPersonalProfile = nil
+        savedWaterProfile = nil
+        CarbonProfileStore.clearPersonal()
+        CarbonProfileStore.clearWater()
+    }
+
+    private func retakeWater() {
+        waterResult = nil
+        savedWaterProfile = nil
+        CarbonProfileStore.clearWater()
+    }
+
+    private func retakeWaste() {
+        wasteResult = nil
+        savedWasteProfile = nil
+        CarbonProfileStore.clearWaste()
+    }
+
+    private func retakeCompany() {
+        businessResult = nil
+        savedCompanyProfile = nil
+        CarbonProfileStore.clearCompany()
+    }
+
+    private func switchMode(to newMode: CarbonUserMode) {
+        mode = newMode
+        CarbonProfileStore.saveMode(newMode)
+        syncResults()
+    }
+
+    /// Recomputes result state from whatever's saved for the current mode —
+    /// used on first launch and right after switching account type.
+    private func syncResults() {
+        switch mode {
+        case .personal:
+            carbonResult = savedPersonalProfile.map { CarbonFootprintCalculator.calculate($0) }
+            if let savedWaterProfile, let savedPersonalProfile {
+                waterResult = WaterFootprintCalculator.calculate(waterProfile: savedWaterProfile, carbonProfile: savedPersonalProfile)
+            } else {
+                waterResult = nil
+            }
+            wasteResult = savedWasteProfile.map { WasteFootprintCalculator.calculate($0) }
+        case .business:
+            businessResult = savedCompanyProfile.map { CarbonBusinessFootprintCalculator.calculate($0) }
+        case .none:
+            break
         }
     }
 }
@@ -148,6 +199,10 @@ private struct CarbonProfileStore {
         return profile
     }
 
+    static func clearPersonal() {
+        UserDefaults.standard.removeObject(forKey: personalKey)
+    }
+
     static func saveWater(_ profile: UserWaterProfile) {
         guard let data = try? JSONEncoder().encode(profile) else { return }
         UserDefaults.standard.set(data, forKey: waterKey)
@@ -159,6 +214,10 @@ private struct CarbonProfileStore {
             return nil
         }
         return profile
+    }
+
+    static func clearWater() {
+        UserDefaults.standard.removeObject(forKey: waterKey)
     }
 
     static func saveWaste(_ profile: UserWasteProfile) {
@@ -174,6 +233,10 @@ private struct CarbonProfileStore {
         return profile
     }
 
+    static func clearWaste() {
+        UserDefaults.standard.removeObject(forKey: wasteKey)
+    }
+
     static func saveCompany(_ profile: CompanyCarbonProfile) {
         guard let data = try? JSONEncoder().encode(profile) else { return }
         UserDefaults.standard.set(data, forKey: companyKey)
@@ -187,6 +250,10 @@ private struct CarbonProfileStore {
         return profile
     }
 
+    static func clearCompany() {
+        UserDefaults.standard.removeObject(forKey: companyKey)
+    }
+
     static func saveMode(_ mode: CarbonUserMode) {
         UserDefaults.standard.set(mode.rawValue, forKey: modeKey)
     }
@@ -194,14 +261,6 @@ private struct CarbonProfileStore {
     static func loadMode() -> CarbonUserMode? {
         guard let raw = UserDefaults.standard.string(forKey: modeKey) else { return nil }
         return CarbonUserMode(rawValue: raw)
-    }
-
-    static func clear() {
-        UserDefaults.standard.removeObject(forKey: personalKey)
-        UserDefaults.standard.removeObject(forKey: waterKey)
-        UserDefaults.standard.removeObject(forKey: wasteKey)
-        UserDefaults.standard.removeObject(forKey: companyKey)
-        UserDefaults.standard.removeObject(forKey: modeKey)
     }
 }
 

@@ -11,6 +11,7 @@ import SwiftUI
 struct CarbonDashboardView: View {
     var result: CarbonFootprintResult = CarbonSampleData.asResult
     var personName: String? = nil
+    var onOpenSettings: (() -> Void)? = nil
 
     @State private var pdfURL: IdentifiableURL?
 
@@ -35,6 +36,16 @@ struct CarbonDashboardView: View {
             .navigationTitle("Carbon Footprint")
             .toolbarBackground(CarbonTokens.Color.bg, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbar {
+                if let onOpenSettings {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { onOpenSettings() } label: {
+                            Image(systemName: "gearshape.fill")
+                                .foregroundStyle(CarbonTokens.Color.textSecondary)
+                        }
+                    }
+                }
+            }
         }
         .preferredColorScheme(.dark)
         .sheet(item: $pdfURL) { identifiable in
