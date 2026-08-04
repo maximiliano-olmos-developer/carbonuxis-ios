@@ -18,3 +18,10 @@ struct ShareSheet: UIViewControllerRepresentable {
 
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
+
+/// Shared across all three pillar dashboards so each can present its
+/// generated PDF through .sheet(item:) without duplicating this wrapper.
+struct IdentifiableURL: Identifiable {
+    let url: URL
+    var id: URL { url }
+}

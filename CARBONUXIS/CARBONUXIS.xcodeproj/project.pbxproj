@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		234861D130228F3C00AE1F71 /* CarbonDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 234861D030228F3C00AE1F71 /* CarbonDashboardView.swift */; };
 		23A1773730221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */; };
 		23A1773830221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */; };
 		23A1773930221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */; };
@@ -29,7 +30,6 @@
 		23B431F7302213830006F571 /* CarbonQuestionnaireView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431F0302213830006F571 /* CarbonQuestionnaireView.swift */; };
 		23B431FD3022168B0006F571 /* CarbonReportGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431FA3022168B0006F571 /* CarbonReportGenerator.swift */; };
 		23B431FE3022168B0006F571 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431FB3022168B0006F571 /* ShareSheet.swift */; };
-		23B43200302217470006F571 /* CarbonDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431FF302217470006F571 /* CarbonDashboardView.swift */; };
 		23B4320530221B820006F571 /* CarbonUserMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B4320230221B820006F571 /* CarbonUserMode.swift */; };
 		23B4320630221B820006F571 /* CarbonWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B4320330221B820006F571 /* CarbonWelcomeView.swift */; };
 		23CCF2773022449F009F42DF /* WasteDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CCF2733022449F009F42DF /* WasteDashboardView.swift */; };
@@ -40,6 +40,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		234861D030228F3C00AE1F71 /* CarbonDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonDashboardView.swift; path = ../CarbonDashboardView.swift; sourceTree = SOURCE_ROOT; };
 		23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessFootprintCalculator.swift; path = ../CarbonBusinessFootprintCalculator.swift; sourceTree = SOURCE_ROOT; };
 		23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessQuestionnaireModels.swift; path = ../CarbonBusinessQuestionnaireModels.swift; sourceTree = SOURCE_ROOT; };
 		23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessQuestionnaireView.swift; path = ../CarbonBusinessQuestionnaireView.swift; sourceTree = SOURCE_ROOT; };
@@ -63,7 +64,6 @@
 		23B431F1302213830006F571 /* CarbonRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonRootView.swift; path = ../CarbonRootView.swift; sourceTree = SOURCE_ROOT; };
 		23B431FA3022168B0006F571 /* CarbonReportGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonReportGenerator.swift; sourceTree = "<group>"; };
 		23B431FB3022168B0006F571 /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
-		23B431FF302217470006F571 /* CarbonDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonDashboardView.swift; path = ../CarbonDashboardView.swift; sourceTree = SOURCE_ROOT; };
 		23B4320230221B820006F571 /* CarbonUserMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonUserMode.swift; path = ../CarbonUserMode.swift; sourceTree = SOURCE_ROOT; };
 		23B4320330221B820006F571 /* CarbonWelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonWelcomeView.swift; path = ../CarbonWelcomeView.swift; sourceTree = SOURCE_ROOT; };
 		23CCF2733022449F009F42DF /* WasteDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WasteDashboardView.swift; path = ../WasteDashboardView.swift; sourceTree = SOURCE_ROOT; };
@@ -100,7 +100,6 @@
 				23CCF2753022449F009F42DF /* WasteModels.swift */,
 				23CCF2763022449F009F42DF /* WasteQuestionnaireView.swift */,
 				23CCF27B302249AA009F42DF /* CarbonReportVerification.swift */,
-				23B431FF302217470006F571 /* CarbonDashboardView.swift */,
 				23B431EC302213830006F571 /* CarbonDashboardModels.swift */,
 				23B431FC3022168B0006F571 /* Reports */,
 				23B431EE302213830006F571 /* CarbonFootprintCalculator.swift */,
@@ -117,6 +116,7 @@
 				23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */,
 				23B4320230221B820006F571 /* CarbonUserMode.swift */,
 				23B4320330221B820006F571 /* CarbonWelcomeView.swift */,
+				234861D030228F3C00AE1F71 /* CarbonDashboardView.swift */,
 				23B431E23022123E0006F571 /* Components */,
 				23B431E43022123E0006F571 /* Design */,
 				23B431D03022107C0006F571 /* CARBONUXIS */,
@@ -255,11 +255,11 @@
 				23A1773730221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift in Sources */,
 				23A1773830221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift in Sources */,
 				23A1773930221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift in Sources */,
-				23B43200302217470006F571 /* CarbonDashboardView.swift in Sources */,
 				23B431E93022123E0006F571 /* EmissionsEvolutionChart.swift in Sources */,
 				23B431EA3022123E0006F571 /* CarbonSourcesChart.swift in Sources */,
 				23B431EB3022123E0006F571 /* RoadmapTimelineCard.swift in Sources */,
 				23A1773F30223F62005DF211 /* WaterDashboardView.swift in Sources */,
+				234861D130228F3C00AE1F71 /* CarbonDashboardView.swift in Sources */,
 				23CCF27C302249AA009F42DF /* CarbonReportVerification.swift in Sources */,
 				23CCF2773022449F009F42DF /* WasteDashboardView.swift in Sources */,
 				23CCF2783022449F009F42DF /* WasteModels.swift in Sources */,
