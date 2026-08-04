@@ -319,7 +319,7 @@ enum CarbonReportGenerator {
         filter.correctionLevel = "M"
         guard let outputImage = filter.outputImage else { return nil }
         let scale = sizePoints / outputImage.extent.width
-        let transformed = outputImage.transformed(by: CGAffineTransform(scaleX: scale, scaleY: scale))
+        let transformed = outputImage.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
         guard let cgImage = context.createCGImage(transformed, from: transformed.extent) else { return nil }
         return UIImage(cgImage: cgImage)
     }
