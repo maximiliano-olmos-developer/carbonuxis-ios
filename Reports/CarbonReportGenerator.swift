@@ -92,7 +92,7 @@ enum CarbonReportGenerator {
             y = drawInsightBox(y: y, insight: result.insight, showStats: true)
             y = drawRoadmap(y: y, roadmap: result.roadmap)
 
-            drawVerificationFooter(verification: verification)
+            drawVerificationFooter(verification: verification, pdfContext: ctx)
         }
     }
 
@@ -133,7 +133,7 @@ enum CarbonReportGenerator {
             y = drawInsightBox(y: y, insight: result.insight, showStats: false)
             y = drawRoadmap(y: y, roadmap: result.roadmap)
 
-            drawVerificationFooter(verification: verification)
+            drawVerificationFooter(verification: verification, pdfContext: ctx)
         }
     }
 
@@ -174,7 +174,7 @@ enum CarbonReportGenerator {
             y = drawInsightBox(y: y, insight: result.insight, showStats: false)
             y = drawRoadmap(y: y, roadmap: result.roadmap)
 
-            drawVerificationFooter(verification: verification)
+            drawVerificationFooter(verification: verification, pdfContext: ctx)
         }
     }
 
@@ -243,7 +243,19 @@ enum CarbonReportGenerator {
     private static func drawInsightBox(y startY: CGFloat, insight: AIInsight, showStats: Bool) -> CGFloat {
         var y = startY
         let contentWidth = pageWidth - margin * 2
-        let boxHeight: CGFloat = showStats ? 92 : 68
+        let pad: CGFloat = 16
+        let textWidth = contentWidth - pad * 2
+
+        let headlineFont = UIFont.systemFont(ofSize: 12, weight: .medium)
+        let recFont = UIFont.systemFont(ofSize: 11)
+        let headlineHeight = textHeight(insight.headline, font: headlineFont, width: textWidth)
+        let recHeight = textHeight(insight.recommendation, font: recFont, width: textWidth)
+
+        let labelHeight: CGFloat = 12
+        let statsHeight: CGFloat = showStats ? 20 : 0
+        let spacing: CGFloat = 8
+        let boxHeight = pad + labelHeight + spacing + headlineHeight + spacing + recHeight
+            + (showStats ? spacing + statsHeight : 0) + pad
 
         let ctx = UIGraphicsGetCurrentContext()
         ctx?.setFillColor(Ink.panelFill.cgColor)
@@ -251,17 +263,17 @@ enum CarbonReportGenerator {
         ctx?.addPath(path.cgPath)
         ctx?.fillPath()
 
-        let pad: CGFloat = 16
         var innerY = y + pad
         draw("RECOMMENDED ACTION", x: margin + pad, y: innerY, font: .systemFont(ofSize: 9, weight: .bold), color: Ink.carbonDim, tracking: 0.5)
-        innerY += 16
-        draw(insight.headline, x: margin + pad, y: innerY, width: contentWidth - pad * 2, font: .systemFont(ofSize: 12, weight: .medium), color: Ink.primary)
-        innerY += 18
-        draw(insight.recommendation, x: margin + pad, y: innerY, width: contentWidth - pad * 2, font: .systemFont(ofSize: 11), color: Ink.secondary)
+        innerY += labelHeight + spacing
+        draw(insight.headline, x: margin + pad, y: innerY, width: textWidth, font: headlineFont, color: Ink.primary)
+        innerY += headlineHeight + spacing
+        draw(insight.recommendation, x: margin + pad, y: innerY, width: textWidth, font: recFont, color: Ink.secondary)
+        innerY += recHeight
 
         if showStats {
-            innerY += 20
-            let statColWidth = (contentWidth - pad * 2) / 3
+            innerY += spacing
+            let statColWidth = textWidth / 3
             draw("Impact: -\(insight.impactKgCO2) kg/yr", x: margin + pad, y: innerY, width: statColWidth, font: .monospacedSystemFont(ofSize: 10, weight: .semibold), color: Ink.primary)
             draw("Saving: EUR \(insight.savingEUR)/yr", x: margin + pad + statColWidth, y: innerY, width: statColWidth, font: .monospacedSystemFont(ofSize: 10, weight: .semibold), color: Ink.primary)
             draw("ROI: \(insight.roiMonths) mo", x: margin + pad + statColWidth * 2, y: innerY, width: statColWidth, font: .monospacedSystemFont(ofSize: 10, weight: .semibold), color: Ink.primary)
@@ -269,6 +281,16 @@ enum CarbonReportGenerator {
 
         y += boxHeight + 24
         return y
+    }
+
+    private static func textHeight(_ text: String, font: UIFont, width: CGFloat) -> CGFloat {
+        let attributed = NSAttributedString(string: text, attributes: [.font: font])
+        let bounds = attributed.boundingRect(
+            with: CGSize(width: width, height: .greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            context: nil
+        )
+        return ceil(bounds.height)
     }
 
     private static func drawRoadmap(y startY: CGFloat, roadmap: [RoadmapYear]) -> CGFloat {
@@ -291,7 +313,7 @@ enum CarbonReportGenerator {
 
     // MARK: - Verification footer (code + QR, matches ENODEUS Reports pattern)
 
-    private static func drawVerificationFooter(verification: ReportVerification) {
+    private static func drawVerificationFooter(verification: ReportVerification, pdfContext: UIGraphicsPDFRendererContext) {
         let footerY = pageHeight - margin - 60
         drawLine(y: footerY)
 
@@ -303,13 +325,32 @@ enum CarbonReportGenerator {
         let textX = margin + qrSize + 14
         draw("VERIFICATION CODE", x: textX, y: footerY + 10, font: .systemFont(ofSize: 8, weight: .bold), color: Ink.tertiary, tracking: 0.5)
         draw(verification.code, x: textX, y: footerY + 20, font: .monospacedSystemFont(ofSize: 13, weight: .bold), color: Ink.primary)
-        draw("Verify at enodeus.ch/verify", x: textX, y: footerY + 38, font: .systemFont(ofSize: 8.5), color: Ink.tertiary)
 
+        let verifyLinkY = footerY + 38
+        draw("Verify at www.enodeus.ch/verify.html", x: textX, y: verifyLinkY, font: .systemFont(ofSize: 8.5), color: Ink.carbonDim)
+        if let verifyURL = URL(string: verification.verifyURLString) {
+            let verifyLinkRect = CGRect(x: textX, y: verifyLinkY, width: 200, height: 12)
+            pdfContext.url(verifyURL, for: verifyLinkRect)
+        }
+        if let verifyURL = URL(string: verification.verifyURLString) {
+            pdfContext.url(verifyURL, for: CGRect(x: margin, y: footerY + 10, width: qrSize, height: qrSize))
+        }
+
+        let disclaimerY = pageHeight - margin - 6
         draw(
-            "Estimates based on typical regional emission factors, not a certified audit. Generated by Carbonuxis.",
-            x: margin, y: pageHeight - margin + 4, width: pageWidth - margin * 2,
+            "Estimates based on typical regional emission factors, not a certified audit.",
+            x: margin, y: disclaimerY, width: pageWidth - margin * 2,
             font: .systemFont(ofSize: 7), color: Ink.tertiary
         )
+
+        let siteLineY = disclaimerY + 11
+        draw("Generated by Carbonuxis - a product of ", x: margin, y: siteLineY, width: 220,
+             font: .systemFont(ofSize: 7), color: Ink.tertiary)
+        draw("enodeus.ch", x: margin + 148, y: siteLineY, width: 80,
+             font: .systemFont(ofSize: 7, weight: .semibold), color: Ink.carbonDim)
+        if let homeURL = URL(string: "https://www.enodeus.ch") {
+            pdfContext.url(homeURL, for: CGRect(x: margin + 148, y: siteLineY, width: 60, height: 10))
+        }
     }
 
     private static func qrCodeImage(from string: String, sizePoints: CGFloat) -> UIImage? {
