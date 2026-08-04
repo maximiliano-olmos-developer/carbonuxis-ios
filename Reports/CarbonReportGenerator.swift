@@ -330,10 +330,9 @@ enum CarbonReportGenerator {
         draw("Verify at www.enodeus.ch/verify.html", x: textX, y: verifyLinkY, font: .systemFont(ofSize: 8.5), color: Ink.carbonDim)
         if let verifyURL = URL(string: verification.verifyURLString) {
             let verifyLinkRect = CGRect(x: textX, y: verifyLinkY, width: 200, height: 12)
-            pdfContext.url(verifyURL, for: verifyLinkRect)
-        }
-        if let verifyURL = URL(string: verification.verifyURLString) {
-            pdfContext.url(verifyURL, for: CGRect(x: margin, y: footerY + 10, width: qrSize, height: qrSize))
+            CGPDFContextSetURLForRect(pdfContext.cgContext, verifyURL as CFURL, verifyLinkRect)
+            let qrRect = CGRect(x: margin, y: footerY + 10, width: qrSize, height: qrSize)
+            CGPDFContextSetURLForRect(pdfContext.cgContext, verifyURL as CFURL, qrRect)
         }
 
         let disclaimerY = pageHeight - margin - 6
@@ -349,7 +348,8 @@ enum CarbonReportGenerator {
         draw("enodeus.ch", x: margin + 148, y: siteLineY, width: 80,
              font: .systemFont(ofSize: 7, weight: .semibold), color: Ink.carbonDim)
         if let homeURL = URL(string: "https://www.enodeus.ch") {
-            pdfContext.url(homeURL, for: CGRect(x: margin + 148, y: siteLineY, width: 60, height: 10))
+            let homeRect = CGRect(x: margin + 148, y: siteLineY, width: 60, height: 10)
+            CGPDFContextSetURLForRect(pdfContext.cgContext, homeURL as CFURL, homeRect)
         }
     }
 
