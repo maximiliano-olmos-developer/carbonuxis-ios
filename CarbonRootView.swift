@@ -56,9 +56,9 @@ struct CarbonRootView: View {
                 CarbonSettingsView(
                     mode: mode,
                     onRetakeCarbon: retakeCarbon,
-                    onRetakeWater: mode == .personal ? retakeWater : nil,
-                    onRetakeWaste: mode == .personal ? retakeWaste : nil,
-                    onRetakeCompany: mode == .business ? retakeCompany : nil,
+                    onRetakeWater: mode == .personal ? { retakeWater() } : nil,
+                    onRetakeWaste: mode == .personal ? { retakeWaste() } : nil,
+                    onRetakeCompany: mode == .business ? { retakeCompany() } : nil,
                     onSwitchMode: { switchMode(to: mode == .personal ? .business : .personal) }
                 )
             }
