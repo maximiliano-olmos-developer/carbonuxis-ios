@@ -42,6 +42,11 @@ enum CarbonTokens {
         static let sourceProduction = SwiftUI.Color(hex: "F5C400")
         static let sourceTravel    = SwiftUI.Color(hex: "C77DFF")
         static let sourceWaste     = SwiftUI.Color(hex: "8FA39C")
+
+        // Water pillar accent — distinct from carbon green, same dark canvas
+        static let water     = SwiftUI.Color(hex: "4FB6E8")
+        static let waterDim  = SwiftUI.Color(hex: "3689B0")
+        static let waterGlow = SwiftUI.Color(hex: "4FB6E8").opacity(0.18)
     }
 
     // MARK: - Typography

@@ -10,6 +10,11 @@
 		23A1773730221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */; };
 		23A1773830221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */; };
 		23A1773930221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */; };
+		23A1773F30223F62005DF211 /* WaterDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773B30223F62005DF211 /* WaterDashboardView.swift */; };
+		23A1774030223F62005DF211 /* WaterQuestionnaireView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773E30223F62005DF211 /* WaterQuestionnaireView.swift */; };
+		23A1774130223F62005DF211 /* WaterFootprintCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773C30223F62005DF211 /* WaterFootprintCalculator.swift */; };
+		23A1774230223F62005DF211 /* WaterModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773D30223F62005DF211 /* WaterModels.swift */; };
+		23A1774330223F62005DF211 /* CarbonHomeTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773A30223F62005DF211 /* CarbonHomeTabView.swift */; };
 		23B431E53022123E0006F571 /* AIInsightCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431DC3022123E0006F571 /* AIInsightCard.swift */; };
 		23B431E63022123E0006F571 /* ReductionGoalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431E03022123E0006F571 /* ReductionGoalCard.swift */; };
 		23B431E73022123E0006F571 /* CarbonScoreCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431DD3022123E0006F571 /* CarbonScoreCard.swift */; };
@@ -33,6 +38,11 @@
 		23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessFootprintCalculator.swift; path = ../CarbonBusinessFootprintCalculator.swift; sourceTree = SOURCE_ROOT; };
 		23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessQuestionnaireModels.swift; path = ../CarbonBusinessQuestionnaireModels.swift; sourceTree = SOURCE_ROOT; };
 		23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessQuestionnaireView.swift; path = ../CarbonBusinessQuestionnaireView.swift; sourceTree = SOURCE_ROOT; };
+		23A1773A30223F62005DF211 /* CarbonHomeTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonHomeTabView.swift; path = ../CarbonHomeTabView.swift; sourceTree = SOURCE_ROOT; };
+		23A1773B30223F62005DF211 /* WaterDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WaterDashboardView.swift; path = ../WaterDashboardView.swift; sourceTree = SOURCE_ROOT; };
+		23A1773C30223F62005DF211 /* WaterFootprintCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WaterFootprintCalculator.swift; path = ../WaterFootprintCalculator.swift; sourceTree = SOURCE_ROOT; };
+		23A1773D30223F62005DF211 /* WaterModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WaterModels.swift; path = ../WaterModels.swift; sourceTree = SOURCE_ROOT; };
+		23A1773E30223F62005DF211 /* WaterQuestionnaireView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WaterQuestionnaireView.swift; path = ../WaterQuestionnaireView.swift; sourceTree = SOURCE_ROOT; };
 		23B431CE3022107C0006F571 /* CARBONUXIS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CARBONUXIS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		23B431DC3022123E0006F571 /* AIInsightCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIInsightCard.swift; sourceTree = "<group>"; };
 		23B431DD3022123E0006F571 /* CarbonScoreCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonScoreCard.swift; sourceTree = "<group>"; };
@@ -82,6 +92,11 @@
 				23B431EF302213830006F571 /* CarbonQuestionnaireModels.swift */,
 				23B431F0302213830006F571 /* CarbonQuestionnaireView.swift */,
 				23B431F1302213830006F571 /* CarbonRootView.swift */,
+				23A1773A30223F62005DF211 /* CarbonHomeTabView.swift */,
+				23A1773B30223F62005DF211 /* WaterDashboardView.swift */,
+				23A1773C30223F62005DF211 /* WaterFootprintCalculator.swift */,
+				23A1773D30223F62005DF211 /* WaterModels.swift */,
+				23A1773E30223F62005DF211 /* WaterQuestionnaireView.swift */,
 				23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */,
 				23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */,
 				23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */,
@@ -229,6 +244,11 @@
 				23B431E93022123E0006F571 /* EmissionsEvolutionChart.swift in Sources */,
 				23B431EA3022123E0006F571 /* CarbonSourcesChart.swift in Sources */,
 				23B431EB3022123E0006F571 /* RoadmapTimelineCard.swift in Sources */,
+				23A1773F30223F62005DF211 /* WaterDashboardView.swift in Sources */,
+				23A1774030223F62005DF211 /* WaterQuestionnaireView.swift in Sources */,
+				23A1774130223F62005DF211 /* WaterFootprintCalculator.swift in Sources */,
+				23A1774230223F62005DF211 /* WaterModels.swift in Sources */,
+				23A1774330223F62005DF211 /* CarbonHomeTabView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
