@@ -1,0 +1,451 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		23A1773730221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */; };
+		23A1773830221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */; };
+		23A1773930221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */; };
+		23B431E53022123E0006F571 /* AIInsightCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431DC3022123E0006F571 /* AIInsightCard.swift */; };
+		23B431E63022123E0006F571 /* ReductionGoalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431E03022123E0006F571 /* ReductionGoalCard.swift */; };
+		23B431E73022123E0006F571 /* CarbonScoreCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431DD3022123E0006F571 /* CarbonScoreCard.swift */; };
+		23B431E83022123E0006F571 /* CarbonDesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431E33022123E0006F571 /* CarbonDesignTokens.swift */; };
+		23B431E93022123E0006F571 /* EmissionsEvolutionChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431DF3022123E0006F571 /* EmissionsEvolutionChart.swift */; };
+		23B431EA3022123E0006F571 /* CarbonSourcesChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431DE3022123E0006F571 /* CarbonSourcesChart.swift */; };
+		23B431EB3022123E0006F571 /* RoadmapTimelineCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431E13022123E0006F571 /* RoadmapTimelineCard.swift */; };
+		23B431F2302213830006F571 /* CarbonRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431F1302213830006F571 /* CarbonRootView.swift */; };
+		23B431F3302213830006F571 /* CarbonDashboardModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431EC302213830006F571 /* CarbonDashboardModels.swift */; };
+		23B431F4302213830006F571 /* CarbonFootprintCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431EE302213830006F571 /* CarbonFootprintCalculator.swift */; };
+		23B431F5302213830006F571 /* CarbonQuestionnaireModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431EF302213830006F571 /* CarbonQuestionnaireModels.swift */; };
+		23B431F7302213830006F571 /* CarbonQuestionnaireView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431F0302213830006F571 /* CarbonQuestionnaireView.swift */; };
+		23B431FD3022168B0006F571 /* CarbonReportGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431FA3022168B0006F571 /* CarbonReportGenerator.swift */; };
+		23B431FE3022168B0006F571 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431FB3022168B0006F571 /* ShareSheet.swift */; };
+		23B43200302217470006F571 /* CarbonDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B431FF302217470006F571 /* CarbonDashboardView.swift */; };
+		23B4320530221B820006F571 /* CarbonUserMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B4320230221B820006F571 /* CarbonUserMode.swift */; };
+		23B4320630221B820006F571 /* CarbonWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B4320330221B820006F571 /* CarbonWelcomeView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessFootprintCalculator.swift; path = ../CarbonBusinessFootprintCalculator.swift; sourceTree = SOURCE_ROOT; };
+		23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessQuestionnaireModels.swift; path = ../CarbonBusinessQuestionnaireModels.swift; sourceTree = SOURCE_ROOT; };
+		23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessQuestionnaireView.swift; path = ../CarbonBusinessQuestionnaireView.swift; sourceTree = SOURCE_ROOT; };
+		23B431CE3022107C0006F571 /* CARBONUXIS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CARBONUXIS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		23B431DC3022123E0006F571 /* AIInsightCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIInsightCard.swift; sourceTree = "<group>"; };
+		23B431DD3022123E0006F571 /* CarbonScoreCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonScoreCard.swift; sourceTree = "<group>"; };
+		23B431DE3022123E0006F571 /* CarbonSourcesChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonSourcesChart.swift; sourceTree = "<group>"; };
+		23B431DF3022123E0006F571 /* EmissionsEvolutionChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmissionsEvolutionChart.swift; sourceTree = "<group>"; };
+		23B431E03022123E0006F571 /* ReductionGoalCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReductionGoalCard.swift; sourceTree = "<group>"; };
+		23B431E13022123E0006F571 /* RoadmapTimelineCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoadmapTimelineCard.swift; sourceTree = "<group>"; };
+		23B431E33022123E0006F571 /* CarbonDesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonDesignTokens.swift; sourceTree = "<group>"; };
+		23B431EC302213830006F571 /* CarbonDashboardModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonDashboardModels.swift; path = ../CarbonDashboardModels.swift; sourceTree = SOURCE_ROOT; };
+		23B431EE302213830006F571 /* CarbonFootprintCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonFootprintCalculator.swift; path = ../CarbonFootprintCalculator.swift; sourceTree = SOURCE_ROOT; };
+		23B431EF302213830006F571 /* CarbonQuestionnaireModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonQuestionnaireModels.swift; path = ../CarbonQuestionnaireModels.swift; sourceTree = SOURCE_ROOT; };
+		23B431F0302213830006F571 /* CarbonQuestionnaireView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonQuestionnaireView.swift; path = ../CarbonQuestionnaireView.swift; sourceTree = SOURCE_ROOT; };
+		23B431F1302213830006F571 /* CarbonRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonRootView.swift; path = ../CarbonRootView.swift; sourceTree = SOURCE_ROOT; };
+		23B431FA3022168B0006F571 /* CarbonReportGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbonReportGenerator.swift; sourceTree = "<group>"; };
+		23B431FB3022168B0006F571 /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
+		23B431FF302217470006F571 /* CarbonDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonDashboardView.swift; path = ../CarbonDashboardView.swift; sourceTree = SOURCE_ROOT; };
+		23B4320230221B820006F571 /* CarbonUserMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonUserMode.swift; path = ../CarbonUserMode.swift; sourceTree = SOURCE_ROOT; };
+		23B4320330221B820006F571 /* CarbonWelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonWelcomeView.swift; path = ../CarbonWelcomeView.swift; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		23B431D03022107C0006F571 /* CARBONUXIS */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CARBONUXIS;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		23B431CB3022107C0006F571 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		23B431C53022107C0006F571 = {
+			isa = PBXGroup;
+			children = (
+				23B431FF302217470006F571 /* CarbonDashboardView.swift */,
+				23B431EC302213830006F571 /* CarbonDashboardModels.swift */,
+				23B431FC3022168B0006F571 /* Reports */,
+				23B431EE302213830006F571 /* CarbonFootprintCalculator.swift */,
+				23B431EF302213830006F571 /* CarbonQuestionnaireModels.swift */,
+				23B431F0302213830006F571 /* CarbonQuestionnaireView.swift */,
+				23B431F1302213830006F571 /* CarbonRootView.swift */,
+				23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */,
+				23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */,
+				23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */,
+				23B4320230221B820006F571 /* CarbonUserMode.swift */,
+				23B4320330221B820006F571 /* CarbonWelcomeView.swift */,
+				23B431E23022123E0006F571 /* Components */,
+				23B431E43022123E0006F571 /* Design */,
+				23B431D03022107C0006F571 /* CARBONUXIS */,
+				23B431CF3022107C0006F571 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		23B431CF3022107C0006F571 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				23B431CE3022107C0006F571 /* CARBONUXIS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		23B431E23022123E0006F571 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				23B431DC3022123E0006F571 /* AIInsightCard.swift */,
+				23B431DD3022123E0006F571 /* CarbonScoreCard.swift */,
+				23B431DE3022123E0006F571 /* CarbonSourcesChart.swift */,
+				23B431DF3022123E0006F571 /* EmissionsEvolutionChart.swift */,
+				23B431E03022123E0006F571 /* ReductionGoalCard.swift */,
+				23B431E13022123E0006F571 /* RoadmapTimelineCard.swift */,
+			);
+			name = Components;
+			path = ../Components;
+			sourceTree = SOURCE_ROOT;
+		};
+		23B431E43022123E0006F571 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				23B431E33022123E0006F571 /* CarbonDesignTokens.swift */,
+			);
+			name = Design;
+			path = ../Design;
+			sourceTree = SOURCE_ROOT;
+		};
+		23B431FC3022168B0006F571 /* Reports */ = {
+			isa = PBXGroup;
+			children = (
+				23B431FA3022168B0006F571 /* CarbonReportGenerator.swift */,
+				23B431FB3022168B0006F571 /* ShareSheet.swift */,
+			);
+			name = Reports;
+			path = ../Reports;
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		23B431CD3022107C0006F571 /* CARBONUXIS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23B431D93022107D0006F571 /* Build configuration list for PBXNativeTarget "CARBONUXIS" */;
+			buildPhases = (
+				23B431CA3022107C0006F571 /* Sources */,
+				23B431CB3022107C0006F571 /* Frameworks */,
+				23B431CC3022107C0006F571 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				23B431D03022107C0006F571 /* CARBONUXIS */,
+			);
+			name = CARBONUXIS;
+			packageProductDependencies = (
+			);
+			productName = CARBONUXIS;
+			productReference = 23B431CE3022107C0006F571 /* CARBONUXIS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		23B431C63022107C0006F571 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					23B431CD3022107C0006F571 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = 23B431C93022107C0006F571 /* Build configuration list for PBXProject "CARBONUXIS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 23B431C53022107C0006F571;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 23B431CF3022107C0006F571 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				23B431CD3022107C0006F571 /* CARBONUXIS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		23B431CC3022107C0006F571 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		23B431CA3022107C0006F571 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23B431E53022123E0006F571 /* AIInsightCard.swift in Sources */,
+				23B431E63022123E0006F571 /* ReductionGoalCard.swift in Sources */,
+				23B431E73022123E0006F571 /* CarbonScoreCard.swift in Sources */,
+				23B431E83022123E0006F571 /* CarbonDesignTokens.swift in Sources */,
+				23B431F2302213830006F571 /* CarbonRootView.swift in Sources */,
+				23B431FD3022168B0006F571 /* CarbonReportGenerator.swift in Sources */,
+				23B4320530221B820006F571 /* CarbonUserMode.swift in Sources */,
+				23B4320630221B820006F571 /* CarbonWelcomeView.swift in Sources */,
+				23B431FE3022168B0006F571 /* ShareSheet.swift in Sources */,
+				23B431F3302213830006F571 /* CarbonDashboardModels.swift in Sources */,
+				23B431F4302213830006F571 /* CarbonFootprintCalculator.swift in Sources */,
+				23B431F5302213830006F571 /* CarbonQuestionnaireModels.swift in Sources */,
+				23B431F7302213830006F571 /* CarbonQuestionnaireView.swift in Sources */,
+				23A1773730221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift in Sources */,
+				23A1773830221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift in Sources */,
+				23A1773930221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift in Sources */,
+				23B43200302217470006F571 /* CarbonDashboardView.swift in Sources */,
+				23B431E93022123E0006F571 /* EmissionsEvolutionChart.swift in Sources */,
+				23B431EA3022123E0006F571 /* CarbonSourcesChart.swift in Sources */,
+				23B431EB3022123E0006F571 /* RoadmapTimelineCard.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		23B431D73022107D0006F571 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 2JDVKD3YV9;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		23B431D83022107D0006F571 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 2JDVKD3YV9;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		23B431DA3022107D0006F571 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2JDVKD3YV9;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = enodeus.CARBONUXIS;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		23B431DB3022107D0006F571 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2JDVKD3YV9;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = enodeus.CARBONUXIS;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		23B431C93022107C0006F571 /* Build configuration list for PBXProject "CARBONUXIS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				23B431D73022107D0006F571 /* Debug */,
+				23B431D83022107D0006F571 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		23B431D93022107D0006F571 /* Build configuration list for PBXNativeTarget "CARBONUXIS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				23B431DA3022107D0006F571 /* Debug */,
+				23B431DB3022107D0006F571 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 23B431C63022107C0006F571 /* Project object */;
+}

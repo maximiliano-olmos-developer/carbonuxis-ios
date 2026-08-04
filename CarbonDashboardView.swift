@@ -13,7 +13,8 @@ struct CarbonDashboardView: View {
     /// In the real flow this comes from CarbonFootprintCalculator.calculate(profile:).
     var result: CarbonFootprintResult = CarbonSampleData.asResult
 
-    @State private var isGeneratingReport = false
+    @State private var isPickingReportType = false
+    @State private var pdfURL: IdentifiableURL?
 
     var body: some View {
         NavigationStack {
@@ -38,12 +39,27 @@ struct CarbonDashboardView: View {
             .toolbarColorScheme(.dark, for: .navigationBar)
         }
         .preferredColorScheme(.dark)
+        .sheet(item: $pdfURL) { identifiable in
+            ShareSheet(items: [identifiable.url])
+        }
+    }
+
+    private func generateAndShare(_ type: CarbonReportType) {
+        let data = CarbonReportGenerator.generate(type: type, result: result)
+        let fileName = "Carbonuxis-\(type.rawValue.replacingOccurrences(of: " ", with: "-")).pdf"
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
+        do {
+            try data.write(to: url)
+            pdfURL = IdentifiableURL(url: url)
+        } catch {
+            // TODO: surface a user-facing error state if writing to disk fails
+            print("Failed to write report PDF: \(error)")
+        }
     }
 
     private var generateReportButton: some View {
         Button {
-            isGeneratingReport = true
-            // TODO: hook into report generation pipeline (PDF exec / technical / audit / ESG)
+            isPickingReportType = true
         } label: {
             HStack {
                 Image(systemName: "doc.badge.arrow.up")
@@ -60,23 +76,34 @@ struct CarbonDashboardView: View {
             )
         }
         .buttonStyle(.plain)
-        .sheet(isPresented: $isGeneratingReport) {
-            ReportTypePickerSheet()
-                .presentationDetents([.height(320)])
+        .sheet(isPresented: $isPickingReportType) {
+            ReportTypePickerSheet { type in
+                isPickingReportType = false
+                generateAndShare(type)
+            }
+            .presentationDetents([.height(320)])
         }
     }
+}
+
+// MARK: - Identifiable wrapper for the generated PDF's temp file URL
+
+private struct IdentifiableURL: Identifiable {
+    let url: URL
+    var id: URL { url }
 }
 
 // MARK: - Report type picker (bottom sheet)
 
 private struct ReportTypePickerSheet: View {
     @Environment(\.dismiss) private var dismiss
+    let onSelect: (CarbonReportType) -> Void
 
-    private let options: [(icon: String, title: String, subtitle: String)] = [
-        ("chart.bar.doc.horizontal", "Executive PDF", "One-page summary for leadership"),
-        ("doc.text.magnifyingglass",  "Technical Report", "Full methodology & calculations"),
-        ("checkmark.seal",            "Audit Report", "ISO 14001 / GHG Protocol evidence"),
-        ("leaf",                      "ESG Report", "CSRD-ready sustainability disclosure"),
+    private let options: [(type: CarbonReportType, icon: String, subtitle: String)] = [
+        (.executive, "chart.bar.doc.horizontal", "One-page summary for leadership"),
+        (.technical,  "doc.text.magnifyingglass",  "Full methodology & calculations"),
+        (.audit,      "checkmark.seal",            "ISO 14001 / GHG Protocol evidence"),
+        (.esg,        "leaf",                      "CSRD-ready sustainability disclosure"),
     ]
 
     var body: some View {
@@ -93,9 +120,9 @@ private struct ReportTypePickerSheet: View {
                 .foregroundStyle(CarbonTokens.Color.textSecondary)
                 .padding(.bottom, 12)
 
-            ForEach(options, id: \.title) { option in
+            ForEach(options, id: \.type) { option in
                 Button {
-                    dismiss()
+                    onSelect(option.type)
                 } label: {
                     HStack(spacing: 14) {
                         Image(systemName: option.icon)
@@ -103,7 +130,7 @@ private struct ReportTypePickerSheet: View {
                             .foregroundStyle(CarbonTokens.Color.carbon)
                             .frame(width: 28)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(option.title)
+                            Text(option.type.rawValue)
                                 .font(CarbonTokens.Font.sans(15, weight: .medium))
                                 .foregroundStyle(CarbonTokens.Color.textPrimary)
                             Text(option.subtitle)
@@ -119,7 +146,7 @@ private struct ReportTypePickerSheet: View {
                 }
                 .buttonStyle(.plain)
 
-                if option.title != options.last?.title {
+                if option.type != options.last?.type {
                     Divider().background(CarbonTokens.Color.stroke)
                 }
             }
