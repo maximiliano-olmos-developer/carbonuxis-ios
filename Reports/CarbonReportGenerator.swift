@@ -3,7 +3,7 @@
 //  Carbonuxis
 //
 //  Generates a professional one-page PDF report per pillar, using
-//  UIGraphicsPDFRenderer (native iOS PDF drawing — no third-party library).
+//  UIGraphicsPDFRenderer (native iOS PDF drawing - no third-party library).
 //  Every report carries a unique verification code and a QR code pointing
 //  to the ENODEUS Verify portal, matching the ENODEUS Reports pattern.
 //
@@ -15,21 +15,21 @@ enum CarbonReportGenerator {
 
     // MARK: - Public entry points (one per pillar)
 
-    static func generateCarbonReport(result: CarbonFootprintResult, personName: String? = nil) -> (data: Data, verification: ReportVerification) {
+    static func generateCarbonReport(result: CarbonFootprintResult, personName: String? = nil, photoData: Data? = nil) -> (data: Data, verification: ReportVerification) {
         let verification = CarbonReportVerificationGenerator.generate(module: .carbon)
-        let data = renderCarbonPDF(result: result, personName: personName, verification: verification)
+        let data = renderCarbonPDF(result: result, personName: personName, photoData: photoData, verification: verification)
         return (data, verification)
     }
 
-    static func generateWaterReport(result: WaterFootprintResult, personName: String? = nil) -> (data: Data, verification: ReportVerification) {
+    static func generateWaterReport(result: WaterFootprintResult, personName: String? = nil, photoData: Data? = nil) -> (data: Data, verification: ReportVerification) {
         let verification = CarbonReportVerificationGenerator.generate(module: .water)
-        let data = renderWaterPDF(result: result, personName: personName, verification: verification)
+        let data = renderWaterPDF(result: result, personName: personName, photoData: photoData, verification: verification)
         return (data, verification)
     }
 
-    static func generateWasteReport(result: WasteFootprintResult, personName: String? = nil) -> (data: Data, verification: ReportVerification) {
+    static func generateWasteReport(result: WasteFootprintResult, personName: String? = nil, photoData: Data? = nil) -> (data: Data, verification: ReportVerification) {
         let verification = CarbonReportVerificationGenerator.generate(module: .waste)
-        let data = renderWastePDF(result: result, personName: personName, verification: verification)
+        let data = renderWastePDF(result: result, personName: personName, photoData: photoData, verification: verification)
         return (data, verification)
     }
 
@@ -53,7 +53,7 @@ enum CarbonReportGenerator {
 
     // MARK: - Carbon report
 
-    private static func renderCarbonPDF(result: CarbonFootprintResult, personName: String?, verification: ReportVerification) -> Data {
+    private static func renderCarbonPDF(result: CarbonFootprintResult, personName: String?, photoData: Data?, verification: ReportVerification) -> Data {
         let pageRect = CGRect(x: 0, y: 0, width: pageWidth, height: pageHeight)
         let renderer = UIGraphicsPDFRenderer(bounds: pageRect)
 
@@ -61,7 +61,7 @@ enum CarbonReportGenerator {
             ctx.beginPage()
             var y = margin
 
-            y = drawHeader(y: y, title: "Carbon Footprint Report", personName: personName)
+            y = drawHeader(y: y, title: "Carbon Footprint Report", personName: personName, photoData: photoData)
 
             let contentWidth = pageWidth - margin * 2
             let colWidth = contentWidth / 4
@@ -70,7 +70,7 @@ enum CarbonReportGenerator {
 
             let col2X = margin + colWidth
             draw(String(format: "%.1f t", result.totalTons), x: col2X, y: y, width: colWidth, font: .monospacedSystemFont(ofSize: 34, weight: .bold), color: Ink.primary)
-            draw("CO₂ / YEAR", x: col2X, y: y + 42, width: colWidth, font: .systemFont(ofSize: 9, weight: .semibold), color: Ink.tertiary, tracking: 0.6)
+            draw("CO2 / YEAR", x: col2X, y: y + 42, width: colWidth, font: .systemFont(ofSize: 9, weight: .semibold), color: Ink.tertiary, tracking: 0.6)
 
             let col3X = margin + colWidth * 2
             draw(String(format: "%.1f t", result.goal.targetTons), x: col3X, y: y, width: colWidth, font: .monospacedSystemFont(ofSize: 34, weight: .bold), color: Ink.carbonDim)
@@ -98,7 +98,7 @@ enum CarbonReportGenerator {
 
     // MARK: - Water report
 
-    private static func renderWaterPDF(result: WaterFootprintResult, personName: String?, verification: ReportVerification) -> Data {
+    private static func renderWaterPDF(result: WaterFootprintResult, personName: String?, photoData: Data?, verification: ReportVerification) -> Data {
         let pageRect = CGRect(x: 0, y: 0, width: pageWidth, height: pageHeight)
         let renderer = UIGraphicsPDFRenderer(bounds: pageRect)
 
@@ -106,7 +106,7 @@ enum CarbonReportGenerator {
             ctx.beginPage()
             var y = margin
 
-            y = drawHeader(y: y, title: "Water Footprint Report", personName: personName)
+            y = drawHeader(y: y, title: "Water Footprint Report", personName: personName, photoData: photoData)
 
             let contentWidth = pageWidth - margin * 2
             let colWidth = contentWidth / 3
@@ -139,7 +139,7 @@ enum CarbonReportGenerator {
 
     // MARK: - Waste report
 
-    private static func renderWastePDF(result: WasteFootprintResult, personName: String?, verification: ReportVerification) -> Data {
+    private static func renderWastePDF(result: WasteFootprintResult, personName: String?, photoData: Data?, verification: ReportVerification) -> Data {
         let pageRect = CGRect(x: 0, y: 0, width: pageWidth, height: pageHeight)
         let renderer = UIGraphicsPDFRenderer(bounds: pageRect)
 
@@ -147,7 +147,7 @@ enum CarbonReportGenerator {
             ctx.beginPage()
             var y = margin
 
-            y = drawHeader(y: y, title: "Waste Footprint Report", personName: personName)
+            y = drawHeader(y: y, title: "Waste Footprint Report", personName: personName, photoData: photoData)
 
             let contentWidth = pageWidth - margin * 2
             let colWidth = contentWidth / 3
@@ -180,7 +180,7 @@ enum CarbonReportGenerator {
 
     // MARK: - Shared sections
 
-    private static func drawHeader(y startY: CGFloat, title: String, personName: String?) -> CGFloat {
+    private static func drawHeader(y startY: CGFloat, title: String, personName: String?, photoData: Data?) -> CGFloat {
         var y = startY
         draw("CARBONUXIS", x: margin, y: y, font: .systemFont(ofSize: 22, weight: .bold), color: Ink.primary)
         draw(dateFormatter.string(from: Date()), x: pageWidth - margin - 140, y: y + 4, width: 140,
@@ -189,13 +189,28 @@ enum CarbonReportGenerator {
         draw(title, x: margin, y: y, font: .systemFont(ofSize: 13, weight: .medium), color: Ink.secondary)
         y += 18
         if let personName, !personName.isEmpty {
-            draw("Prepared for \(personName)", x: margin, y: y, font: .systemFont(ofSize: 11), color: Ink.tertiary)
-            y += 16
+            let avatarSize: CGFloat = 22
+            var textX = margin
+            if let photoData, let avatarImage = UIImage(data: photoData) {
+                drawCircularAvatar(avatarImage, x: margin, y: y - 3, size: avatarSize)
+                textX = margin + avatarSize + 8
+            }
+            draw("Prepared for \(personName)", x: textX, y: y, font: .systemFont(ofSize: 11), color: Ink.tertiary)
+            y += avatarSize > 16 ? avatarSize - 2 : 16
         }
         y += 6
         drawLine(y: y)
         y += 24
         return y
+    }
+
+    private static func drawCircularAvatar(_ image: UIImage, x: CGFloat, y: CGFloat, size: CGFloat) {
+        guard let ctx = UIGraphicsGetCurrentContext() else { return }
+        ctx.saveGState()
+        let rect = CGRect(x: x, y: y, width: size, height: size)
+        UIBezierPath(ovalIn: rect).addClip()
+        image.draw(in: rect)
+        ctx.restoreGState()
     }
 
     private static func drawSourcesSection(y startY: CGFloat, title: String, sources: [CarbonSource]) -> CGFloat {
@@ -248,7 +263,7 @@ enum CarbonReportGenerator {
             innerY += 20
             let statColWidth = (contentWidth - pad * 2) / 3
             draw("Impact: -\(insight.impactKgCO2) kg/yr", x: margin + pad, y: innerY, width: statColWidth, font: .monospacedSystemFont(ofSize: 10, weight: .semibold), color: Ink.primary)
-            draw("Saving: €\(insight.savingEUR)/yr", x: margin + pad + statColWidth, y: innerY, width: statColWidth, font: .monospacedSystemFont(ofSize: 10, weight: .semibold), color: Ink.primary)
+            draw("Saving: EUR \(insight.savingEUR)/yr", x: margin + pad + statColWidth, y: innerY, width: statColWidth, font: .monospacedSystemFont(ofSize: 10, weight: .semibold), color: Ink.primary)
             draw("ROI: \(insight.roiMonths) mo", x: margin + pad + statColWidth * 2, y: innerY, width: statColWidth, font: .monospacedSystemFont(ofSize: 10, weight: .semibold), color: Ink.primary)
         }
 
@@ -264,7 +279,7 @@ enum CarbonReportGenerator {
             draw(String(yearBlock.year), x: margin, y: y, font: .monospacedSystemFont(ofSize: 11, weight: .bold), color: Ink.primary)
             y += 16
             for item in yearBlock.items {
-                let mark = item.isComplete ? "✓" : "○"
+                let mark = item.isComplete ? "DONE" : "TODO"
                 let color = item.isComplete ? Ink.carbonDim : Ink.secondary
                 draw("\(mark)  \(item.title)", x: margin + 12, y: y, width: pageWidth - margin * 2 - 12, font: .systemFont(ofSize: 10.5), color: color)
                 y += 15
@@ -304,7 +319,7 @@ enum CarbonReportGenerator {
         filter.correctionLevel = "M"
         guard let outputImage = filter.outputImage else { return nil }
         let scale = sizePoints / outputImage.extent.width
-        let transformed = outputImage.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        let transformed = outputImage.transformed(by: CGAffineTransform(scaleX: scale, scaleY: scale))
         guard let cgImage = context.createCGImage(transformed, from: transformed.extent) else { return nil }
         return UIImage(cgImage: cgImage)
     }
