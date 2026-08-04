@@ -189,6 +189,20 @@ struct CarbonBusinessQuestionnaireView: View {
             profile.wasteManagement = index
         case .certifications:
             profile.certifications = index
+        case .waterConsumption:
+            profile.waterConsumption = index
+        case .waterCost:
+            profile.waterCost = index
+        case .waterSource:
+            profile.waterSource = index
+        case .wasteGenerated:
+            profile.wasteGenerated = index
+        case .wasteCost:
+            profile.wasteCost = index
+        case .wasteSorting:
+            profile.wasteSorting = index
+        case .primaryGoal:
+            profile.primaryGoal = index
         }
     }
 }

@@ -5,8 +5,14 @@
 //  Onboarding questionnaire for the Business flow. Written for whoever
 //  actually fills this out at a company: the owner of a small shop, or the
 //  risk-prevention / EHS (Environmental, Health & Safety) manager at a
-//  larger industrial site — people who know headcount, facilities, and
-//  fleet, but aren't carbon accountants.
+//  larger industrial site — people who know headcount, facilities, water
+//  bills, and waste contracts, but aren't carbon accountants.
+//
+//  Scoped to the minimum viable set of questions per pillar (Carbon, Water,
+//  Waste) — enough to produce a real three-pillar business dashboard without
+//  turning onboarding into a 40-question audit. The fuller commercial/sales
+//  discovery questionnaire (pricing sensitivity, audit pain points, etc.)
+//  is a separate conversation, not app UI.
 //
 
 import Foundation
@@ -31,6 +37,13 @@ enum CarbonBusinessQuestionID: String, CaseIterable {
     case businessTravel
     case wasteManagement
     case certifications
+    case waterConsumption
+    case waterCost
+    case waterSource
+    case wasteGenerated
+    case wasteCost
+    case wasteSorting
+    case primaryGoal
 }
 
 // MARK: - Collected answers (raw company profile)
@@ -45,6 +58,19 @@ struct CompanyCarbonProfile: Codable {
     var businessTravel: Int = 1
     var wasteManagement: Int = 1
     var certifications: Int = 0
+
+    // Water pillar (MVP subset)
+    var waterConsumption: Int = 1
+    var waterCost: Int = 1
+    var waterSource: Int = 0
+
+    // Waste pillar (MVP subset)
+    var wasteGenerated: Int = 1
+    var wasteCost: Int = 1
+    var wasteSorting: Int = 1
+
+    // Informational — not scored, tailors the AI insight tone
+    var primaryGoal: Int = 0
 
     var isComplete = false
 }
@@ -156,6 +182,98 @@ enum CarbonBusinessQuestionnaire {
                 .init(label: "ISO 9001 (Quality) only", detail: nil, icon: "checkmark.seal"),
                 .init(label: "ISO 14001 or 50001 (Environmental/Energy)", detail: nil, icon: "checkmark.seal.fill"),
                 .init(label: "Multiple / advanced (ISO + GHG Protocol, CSRD, etc.)", detail: nil, icon: "rosette"),
+            ]
+        ),
+
+        // MARK: Water pillar
+
+        CarbonBusinessQuestion(
+            id: .waterConsumption,
+            title: "What's your company's annual water consumption?",
+            subtitle: nil,
+            icon: "drop.fill",
+            options: [
+                .init(label: "Under 1,000 m³/year", detail: nil, icon: "drop"),
+                .init(label: "1,000–10,000 m³/year", detail: nil, icon: "drop.fill"),
+                .init(label: "10,000–50,000 m³/year", detail: nil, icon: "drop.circle.fill"),
+                .init(label: "Over 50,000 m³/year", detail: nil, icon: "cloud.rain.fill"),
+            ]
+        ),
+        CarbonBusinessQuestion(
+            id: .waterCost,
+            title: "How much do you currently pay for water annually?",
+            subtitle: nil,
+            icon: "eurosign.circle.fill",
+            options: [
+                .init(label: "Under €5,000", detail: nil, icon: "eurosign.circle"),
+                .init(label: "€5,000–20,000", detail: nil, icon: "eurosign.circle.fill"),
+                .init(label: "€20,000–100,000", detail: nil, icon: "banknote.fill"),
+                .init(label: "Over €100,000", detail: nil, icon: "banknote.fill"),
+            ]
+        ),
+        CarbonBusinessQuestion(
+            id: .waterSource,
+            title: "Where does your water come from?",
+            subtitle: nil,
+            icon: "spigot.fill",
+            options: [
+                .init(label: "Public network", detail: nil, icon: "spigot.fill"),
+                .init(label: "Own well", detail: nil, icon: "mountain.2.fill"),
+                .init(label: "Recycled water", detail: nil, icon: "arrow.3.trianglepath"),
+                .init(label: "Mixed sources", detail: nil, icon: "shuffle"),
+            ]
+        ),
+
+        // MARK: Waste pillar
+
+        CarbonBusinessQuestion(
+            id: .wasteGenerated,
+            title: "How much waste does your company generate annually?",
+            subtitle: nil,
+            icon: "trash.fill",
+            options: [
+                .init(label: "Under 10 tons/year", detail: nil, icon: "trash"),
+                .init(label: "10–50 tons/year", detail: nil, icon: "trash.fill"),
+                .init(label: "50–200 tons/year", detail: nil, icon: "shippingbox.fill"),
+                .init(label: "Over 200 tons/year", detail: nil, icon: "shippingbox.fill"),
+            ]
+        ),
+        CarbonBusinessQuestion(
+            id: .wasteCost,
+            title: "How much do you currently pay for waste management annually?",
+            subtitle: nil,
+            icon: "eurosign.circle.fill",
+            options: [
+                .init(label: "Under €5,000", detail: nil, icon: "eurosign.circle"),
+                .init(label: "€5,000–20,000", detail: nil, icon: "eurosign.circle.fill"),
+                .init(label: "€20,000–100,000", detail: nil, icon: "banknote.fill"),
+                .init(label: "Over €100,000", detail: nil, icon: "banknote.fill"),
+            ]
+        ),
+        CarbonBusinessQuestion(
+            id: .wasteSorting,
+            title: "How well is your waste sorted for recycling?",
+            subtitle: nil,
+            icon: "arrow.3.trianglepath",
+            options: [
+                .init(label: "Well-sorted, high recycling rate", detail: nil, icon: "checkmark.circle.fill"),
+                .init(label: "Partially sorted", detail: nil, icon: "circle.lefthalf.filled"),
+                .init(label: "Mostly unsorted", detail: nil, icon: "trash.fill"),
+            ]
+        ),
+
+        // MARK: Goal (informational)
+
+        CarbonBusinessQuestion(
+            id: .primaryGoal,
+            title: "What's your main goal with sustainability tracking?",
+            subtitle: nil,
+            icon: "target",
+            options: [
+                .init(label: "Reduce operating costs", detail: nil, icon: "eurosign.circle.fill"),
+                .init(label: "ISO certification compliance", detail: nil, icon: "checkmark.seal.fill"),
+                .init(label: "ESG reporting for stakeholders", detail: nil, icon: "doc.text.fill"),
+                .init(label: "Reduce carbon emissions", detail: nil, icon: "leaf.fill"),
             ]
         ),
     ]

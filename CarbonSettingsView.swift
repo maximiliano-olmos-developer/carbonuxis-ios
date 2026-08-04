@@ -3,8 +3,8 @@
 //  Carbonuxis
 //
 //  Reachable from the gear icon on any dashboard. Lets the person redo any
-//  questionnaire, or switch between Personal and Business account type,
-//  without reinstalling the app.
+//  questionnaire, edit their profile, or switch between Personal and
+//  Business account type, without reinstalling the app.
 //
 
 import SwiftUI
@@ -17,6 +17,7 @@ struct CarbonSettingsView: View {
     var onRetakeWaste: (() -> Void)? = nil
     var onRetakeCompany: (() -> Void)? = nil
     var onSwitchMode: () -> Void
+    var onEditProfile: () -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var isConfirming = false
@@ -26,6 +27,12 @@ struct CarbonSettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("PROFILE") {
+                    row(mode == .personal ? "Edit Name & Photo" : "Edit Company Name & Logo", icon: "person.crop.circle.fill") {
+                        onEditProfile()
+                    }
+                }
+
                 if mode == .personal {
                     Section("RETAKE A QUESTIONNAIRE") {
                         row("Carbon Footprint", icon: "leaf.fill") {
@@ -52,7 +59,7 @@ struct CarbonSettingsView: View {
 
                 Section("ACCOUNT TYPE") {
                     row(mode == .personal ? "Switch to Business" : "Switch to Personal", icon: "arrow.left.arrow.right") {
-                        confirm("Switch account type? You'll leave this dashboard — your data for the other type is kept if you switch back.", action: onSwitchMode)
+                        confirm("Switch account type? You'll leave this dashboard - your data for the other type is kept if you switch back.", action: onSwitchMode)
                     }
                 }
             }
@@ -93,6 +100,7 @@ struct CarbonSettingsView: View {
         onRetakeCarbon: {},
         onRetakeWater: {},
         onRetakeWaste: {},
-        onSwitchMode: {}
+        onSwitchMode: {},
+        onEditProfile: {}
     )
 }
