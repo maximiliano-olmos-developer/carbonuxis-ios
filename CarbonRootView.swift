@@ -97,6 +97,7 @@ struct CarbonRootView: View {
                 waterResult: waterResult,
                 wasteResult: wasteResult,
                 personName: savedName.isEmpty ? nil : savedName,
+                photoData: savedPhotoData,
                 onOpenSettings: { isShowingSettings = true }
             )
         } else if carbonResult != nil, waterResult != nil {
@@ -138,6 +139,7 @@ struct CarbonRootView: View {
                 waterResult: businessWaterResult,
                 wasteResult: businessWasteResult,
                 companyName: savedName.isEmpty ? nil : savedName,
+                photoData: savedPhotoData,
                 onOpenSettings: { isShowingSettings = true }
             )
         } else {

@@ -2,8 +2,8 @@
 //  CarbonDashboardView.swift
 //  Carbonuxis
 //
-//  Home dashboard: Carbon Score → Emissions Evolution → Reduction Goal →
-//  Carbon Sources → AI Insight → Roadmap → Generate Report.
+//  Home dashboard: Carbon Score -> Emissions Evolution -> Reduction Goal ->
+//  Carbon Sources -> AI Insight -> Roadmap -> Generate Report.
 //
 
 import SwiftUI
@@ -11,6 +11,7 @@ import SwiftUI
 struct CarbonDashboardView: View {
     var result: CarbonFootprintResult = CarbonSampleData.asResult
     var personName: String? = nil
+    var photoData: Data? = nil
     var onOpenSettings: (() -> Void)? = nil
 
     @State private var pdfURL: IdentifiableURL?
@@ -75,7 +76,7 @@ struct CarbonDashboardView: View {
     }
 
     private func generateAndShare() {
-        let (data, verification) = CarbonReportGenerator.generateCarbonReport(result: result, personName: personName)
+        let (data, verification) = CarbonReportGenerator.generateCarbonReport(result: result, personName: personName, photoData: photoData)
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(verification.code).pdf")
         do {
             try data.write(to: url)

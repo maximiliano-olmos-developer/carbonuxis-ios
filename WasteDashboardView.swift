@@ -8,6 +8,7 @@ import SwiftUI
 struct WasteDashboardView: View {
     var result: WasteFootprintResult = WasteSampleData.asResult
     var personName: String? = nil
+    var photoData: Data? = nil
     var onOpenSettings: (() -> Void)? = nil
 
     @State private var pdfURL: IdentifiableURL?
@@ -72,7 +73,7 @@ struct WasteDashboardView: View {
     }
 
     private func generateAndShare() {
-        let (data, verification) = CarbonReportGenerator.generateWasteReport(result: result, personName: personName)
+        let (data, verification) = CarbonReportGenerator.generateWasteReport(result: result, personName: personName, photoData: photoData)
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(verification.code).pdf")
         do {
             try data.write(to: url)

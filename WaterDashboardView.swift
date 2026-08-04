@@ -8,6 +8,7 @@ import SwiftUI
 struct WaterDashboardView: View {
     var result: WaterFootprintResult = WaterSampleData.asResult
     var personName: String? = nil
+    var photoData: Data? = nil
     var onOpenSettings: (() -> Void)? = nil
 
     @State private var pdfURL: IdentifiableURL?
@@ -72,7 +73,7 @@ struct WaterDashboardView: View {
     }
 
     private func generateAndShare() {
-        let (data, verification) = CarbonReportGenerator.generateWaterReport(result: result, personName: personName)
+        let (data, verification) = CarbonReportGenerator.generateWaterReport(result: result, personName: personName, photoData: photoData)
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(verification.code).pdf")
         do {
             try data.write(to: url)
