@@ -33,7 +33,7 @@ struct CarbonHomeTabView: View {
                 }
         }
         .tint(CarbonTokens.Color.carbon)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
     }
 }
 

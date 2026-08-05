@@ -2,9 +2,9 @@
 //  CarbonDesignTokens.swift
 //  Carbonuxis
 //
-//  Design language: Tesla Energy Dashboard × Apple Health × Bloomberg Terminal.
-//  Dark canvas, one signal color (carbon green), sharp mono numerals for data,
-//  humanist sans for narrative. No decoration — every pixel reads as a value.
+//  Design language: light aqua-green canvas, clean and airy. One signal
+//  color (carbon green), sharp mono numerals for data, humanist sans for
+//  narrative. No decoration - every pixel reads as a value.
 //
 
 import SwiftUI
@@ -14,43 +14,42 @@ enum CarbonTokens {
     // MARK: - Color
 
     enum Color {
-        // Surfaces
-        static let bg          = SwiftUI.Color(hex: "0B0F0E")   // near-black, faint green cast
-        static let surface     = SwiftUI.Color(hex: "121816")   // card background
-        static let surfaceAlt  = SwiftUI.Color(hex: "1A2220")   // nested card / row
-        static let stroke      = SwiftUI.Color(hex: "26302D")   // hairline borders
+        // Surfaces - light aqua-green canvas
+        static let bg          = SwiftUI.Color(hex: "EAF7F2")
+        static let surface     = SwiftUI.Color(hex: "FFFFFF")
+        static let surfaceAlt  = SwiftUI.Color(hex: "E1F1EA")
+        static let stroke      = SwiftUI.Color(hex: "CFE6DC")
 
         // Text
-        static let textPrimary   = SwiftUI.Color(hex: "EAF2EE")
-        static let textSecondary = SwiftUI.Color(hex: "8FA39C")
-        static let textTertiary  = SwiftUI.Color(hex: "5A6B65")
+        static let textPrimary   = SwiftUI.Color(hex: "0E241C")
+        static let textSecondary = SwiftUI.Color(hex: "4A6358")
+        static let textTertiary  = SwiftUI.Color(hex: "7E9A8C")
 
-        // Signal — the single accent that means "carbon"
-        static let carbon       = SwiftUI.Color(hex: "3DDC97")  // primary green
-        static let carbonDim    = SwiftUI.Color(hex: "2A9E6E")
-        static let carbonGlow   = SwiftUI.Color(hex: "3DDC97").opacity(0.18)
+        // Signal - the single accent that means "carbon"
+        static let carbon       = SwiftUI.Color(hex: "1FAE72")
+        static let carbonDim    = SwiftUI.Color(hex: "168557")
+        static let carbonGlow   = SwiftUI.Color(hex: "1FAE72").opacity(0.16)
 
         // Status
-        static let good    = SwiftUI.Color(hex: "3DDC97")
-        static let warn    = SwiftUI.Color(hex: "F5C400")
-        static let bad     = SwiftUI.Color(hex: "FF5C5C")
-        static let neutral = SwiftUI.Color(hex: "5A9CD6")
+        static let good    = SwiftUI.Color(hex: "1FAE72")
+        static let warn    = SwiftUI.Color(hex: "C98A00")
+        static let bad     = SwiftUI.Color(hex: "D6483F")
+        static let neutral = SwiftUI.Color(hex: "2E7DB8")
 
-        // Source-category palette (donut chart) — ordered by typical share
-        static let sourceEnergy    = SwiftUI.Color(hex: "3DDC97")
-        static let sourceTransport = SwiftUI.Color(hex: "5A9CD6")
-        static let sourceProduction = SwiftUI.Color(hex: "F5C400")
-        static let sourceTravel    = SwiftUI.Color(hex: "C77DFF")
-        static let sourceWaste     = SwiftUI.Color(hex: "8FA39C")
+        // Source-category palette (donut chart)
+        static let sourceEnergy    = SwiftUI.Color(hex: "1FAE72")
+        static let sourceTransport = SwiftUI.Color(hex: "2E7DB8")
+        static let sourceProduction = SwiftUI.Color(hex: "C98A00")
+        static let sourceTravel    = SwiftUI.Color(hex: "9B5FD1")
+        static let sourceWaste     = SwiftUI.Color(hex: "6C8578")
 
-        // Water pillar accent — distinct from carbon green, same dark canvas
-        static let water     = SwiftUI.Color(hex: "4FB6E8")
-        static let waterDim  = SwiftUI.Color(hex: "3689B0")
-        static let waterGlow = SwiftUI.Color(hex: "4FB6E8").opacity(0.18)
+        // Water pillar accent
+        static let water     = SwiftUI.Color(hex: "1E88C2")
+        static let waterDim  = SwiftUI.Color(hex: "156A9A")
+        static let waterGlow = SwiftUI.Color(hex: "1E88C2").opacity(0.14)
     }
 
     // MARK: - Typography
-    // Mono for numerals/data (evokes instrumentation), rounded sans for labels/narrative.
 
     enum Font {
         static func mono(_ size: CGFloat, weight: SwiftUI.Font.Weight = .medium) -> SwiftUI.Font {

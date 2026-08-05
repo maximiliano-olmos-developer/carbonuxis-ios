@@ -317,15 +317,29 @@ private struct CarbonProfileStore {
     }
 
     static func savePhoto(_ data: Data?) {
+        let url = photoFileURL()
         if let data {
-            UserDefaults.standard.set(data, forKey: photoKey)
+            try? data.write(to: url, options: .atomic)
+            UserDefaults.standard.set(true, forKey: photoKey)
         } else {
+            try? FileManager.default.removeItem(at: url)
             UserDefaults.standard.removeObject(forKey: photoKey)
         }
     }
 
     static func loadPhoto() -> Data? {
-        UserDefaults.standard.data(forKey: photoKey)
+        guard UserDefaults.standard.bool(forKey: photoKey) else { return nil }
+        return try? Data(contentsOf: photoFileURL())
+    }
+
+    /// Photos live in Documents (a real file), not UserDefaults - Apple
+    /// explicitly discourages storing blobs of more than a few KB in the
+    /// plist-backed UserDefaults store. Only a "photo exists" flag lives
+    /// there now.
+    private static func photoFileURL() -> URL {
+        FileManager.default
+            .urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("carbonuxis_profile_photo.jpg")
     }
 }
 

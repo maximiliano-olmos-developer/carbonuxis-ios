@@ -4,9 +4,7 @@
 //
 //  Name + photo for the person or company, reachable from Settings.
 //  The name feeds directly into the PDF report letterhead (personName
-//  parameter, already wired into every report generator call). The photo
-//  is stored for now - a natural next step is adding it to the report
-//  header alongside the name.
+//  parameter, already wired into every report generator call).
 //
 
 import SwiftUI
@@ -75,9 +73,25 @@ struct CarbonProfileSetupView: View {
         .task(id: photoPickerItem) {
             guard let photoPickerItem else { return }
             if let data = try? await photoPickerItem.loadTransferable(type: Data.self) {
-                photoData = data
+                photoData = Self.compressedImageData(data)
             }
         }
+    }
+
+    /// Downsizes to a small avatar (max 480px) and re-encodes as JPEG at
+    /// moderate quality. A phone camera photo can be several MB - this
+    /// keeps what we persist to a few hundred KB, appropriate for a file
+    /// on disk rather than a UserDefaults blob.
+    private static func compressedImageData(_ data: Data, maxDimension: CGFloat = 480, quality: CGFloat = 0.7) -> Data? {
+        guard let image = UIImage(data: data) else { return nil }
+        let size = image.size
+        let scale = min(1, maxDimension / max(size.width, size.height))
+        let newSize = CGSize(width: size.width * scale, height: size.height * scale)
+        let renderer = UIGraphicsImageRenderer(size: newSize)
+        let resized = renderer.image { _ in
+            image.draw(in: CGRect(origin: .zero, size: newSize))
+        }
+        return resized.jpegData(compressionQuality: quality)
     }
 
     private var avatar: some View {

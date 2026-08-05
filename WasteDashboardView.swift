@@ -33,7 +33,7 @@ struct WasteDashboardView: View {
             .background(CarbonTokens.Color.bg.ignoresSafeArea())
             .navigationTitle("Waste Footprint")
             .toolbarBackground(CarbonTokens.Color.bg, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbarColorScheme(.light, for: .navigationBar)
             .toolbar {
                 if let onOpenSettings {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -45,7 +45,7 @@ struct WasteDashboardView: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
         .sheet(item: $pdfURL) { identifiable in
             ShareSheet(items: [identifiable.url])
         }

@@ -47,5 +47,5 @@ struct RoadmapTimelineCard: View {
         RoadmapTimelineCard(years: CarbonSampleData.roadmap)
             .padding()
     }
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

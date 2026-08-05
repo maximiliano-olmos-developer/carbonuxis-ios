@@ -33,7 +33,7 @@ struct WaterQuestionnaireView: View {
             Spacer()
         }
         .background(CarbonTokens.Color.bg.ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
     }
 
     private var header: some View {

@@ -64,5 +64,5 @@ struct CarbonSourcesChart: View {
         CarbonSourcesChart(sources: CarbonSampleData.sources)
             .padding()
     }
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

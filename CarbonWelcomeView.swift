@@ -57,7 +57,7 @@ struct CarbonWelcomeView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(CarbonTokens.Color.bg.ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
     }
 
     private func modeCard(mode: CarbonUserMode, icon: String, title: String, subtitle: String) -> some View {

@@ -31,7 +31,7 @@ struct CarbonBusinessHomeTabView: View {
                 }
         }
         .tint(CarbonTokens.Color.carbon)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
     }
 }
 

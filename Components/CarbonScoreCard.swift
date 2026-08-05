@@ -93,5 +93,5 @@ struct CarbonScoreCard: View {
         CarbonScoreCard(score: CarbonSampleData.score)
             .padding()
     }
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

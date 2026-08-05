@@ -108,5 +108,5 @@ struct EmissionsEvolutionChart: View {
         EmissionsEvolutionChart(points: CarbonSampleData.emissions)
             .padding()
     }
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

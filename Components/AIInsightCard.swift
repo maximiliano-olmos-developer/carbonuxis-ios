@@ -69,5 +69,5 @@ struct AIInsightCard: View {
         AIInsightCard(insight: CarbonSampleData.insight)
             .padding()
     }
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

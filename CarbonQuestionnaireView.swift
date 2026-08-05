@@ -34,7 +34,7 @@ struct CarbonQuestionnaireView: View {
             Spacer()
         }
         .background(CarbonTokens.Color.bg.ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
     }
 
     // MARK: - Header / progress

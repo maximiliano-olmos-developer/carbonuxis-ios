@@ -89,5 +89,5 @@ struct ReductionGoalCard: View {
         ReductionGoalCard(goal: CarbonSampleData.goal)
             .padding()
     }
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

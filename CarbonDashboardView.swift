@@ -36,7 +36,7 @@ struct CarbonDashboardView: View {
             .background(CarbonTokens.Color.bg.ignoresSafeArea())
             .navigationTitle("Carbon Footprint")
             .toolbarBackground(CarbonTokens.Color.bg, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbarColorScheme(.light, for: .navigationBar)
             .toolbar {
                 if let onOpenSettings {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -48,7 +48,7 @@ struct CarbonDashboardView: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
         .sheet(item: $pdfURL) { identifiable in
             ShareSheet(items: [identifiable.url])
         }
