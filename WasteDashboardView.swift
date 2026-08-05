@@ -50,8 +50,12 @@ struct WasteDashboardView: View {
         .sheet(item: $pdfURL) { identifiable in
             ShareSheet(items: [identifiable.url])
         }
-        .sheet(isPresented: $isShowingEmailVerify) {
-            CarbonEmailVerifyView { generateAndShare() }
+        .sheet(isPresented: $isShowingEmailVerify, onDismiss: {
+            if !CarbonAuthService.isAnonymous {
+                generateAndShare()
+            }
+        }) {
+            CarbonEmailVerifyView()
         }
     }
 

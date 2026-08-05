@@ -6,13 +6,16 @@
 //  session. Verifying links the existing anonymous account to the email
 //  entered - no data is lost, no fresh account is created underneath them.
 //
+//  This view only dismisses itself on success/cancel - it does NOT trigger
+//  report generation directly. The caller's sheet(onDismiss:) does that,
+//  after this sheet has fully closed, to avoid presenting two sheets from
+//  the same view at once (which SwiftUI silently drops).
+//
 
 import SwiftUI
 import FirebaseAuth
 
 struct CarbonEmailVerifyView: View {
-    var onVerified: () -> Void
-
     @Environment(\.dismiss) private var dismiss
     @State private var email = ""
     @State private var password = ""
@@ -115,7 +118,6 @@ struct CarbonEmailVerifyView: View {
                 try await CarbonAuthService.verifyWithEmail(email, password: password, isSignIn: isSignIn)
                 await MainActor.run {
                     isLoading = false
-                    onVerified()
                     dismiss()
                 }
             } catch {
@@ -140,5 +142,5 @@ struct CarbonEmailVerifyView: View {
 }
 
 #Preview {
-    CarbonEmailVerifyView(onVerified: {})
+    CarbonEmailVerifyView()
 }
