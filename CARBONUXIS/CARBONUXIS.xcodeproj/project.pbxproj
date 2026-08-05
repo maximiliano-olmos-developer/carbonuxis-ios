@@ -37,6 +37,10 @@
 		23B4320530221B820006F571 /* CarbonUserMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B4320230221B820006F571 /* CarbonUserMode.swift */; };
 		23B4320630221B820006F571 /* CarbonWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B4320330221B820006F571 /* CarbonWelcomeView.swift */; };
 		23C33F07302363B8008CEE85 /* TempReportCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23C33F06302363B8008CEE85 /* TempReportCleanup.swift */; };
+		23C33F0A30236C85008CEE85 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 23C33F0930236C85008CEE85 /* FirebaseAuth */; };
+		23C33F0C30236C85008CEE85 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 23C33F0B30236C85008CEE85 /* FirebaseFirestore */; };
+		23C33F0E302371D7008CEE85 /* GoogleService-Info-3.plist in Resources */ = {isa = PBXBuildFile; fileRef = 23C33F0D302371D7008CEE85 /* GoogleService-Info-3.plist */; };
+		23C33F103023734E008CEE85 /* CarbonAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23C33F0F3023734E008CEE85 /* CarbonAuthService.swift */; };
 		23CCF2773022449F009F42DF /* WasteDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CCF2733022449F009F42DF /* WasteDashboardView.swift */; };
 		23CCF2783022449F009F42DF /* WasteModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CCF2753022449F009F42DF /* WasteModels.swift */; };
 		23CCF2793022449F009F42DF /* WasteFootprintCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CCF2743022449F009F42DF /* WasteFootprintCalculator.swift */; };
@@ -76,6 +80,8 @@
 		23B4320230221B820006F571 /* CarbonUserMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonUserMode.swift; path = ../CarbonUserMode.swift; sourceTree = SOURCE_ROOT; };
 		23B4320330221B820006F571 /* CarbonWelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonWelcomeView.swift; path = ../CarbonWelcomeView.swift; sourceTree = SOURCE_ROOT; };
 		23C33F06302363B8008CEE85 /* TempReportCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TempReportCleanup.swift; path = ../Reports/TempReportCleanup.swift; sourceTree = SOURCE_ROOT; };
+		23C33F0D302371D7008CEE85 /* GoogleService-Info-3.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-3.plist"; sourceTree = "<group>"; };
+		23C33F0F3023734E008CEE85 /* CarbonAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonAuthService.swift; path = ../CarbonAuthService.swift; sourceTree = SOURCE_ROOT; };
 		23CCF2733022449F009F42DF /* WasteDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WasteDashboardView.swift; path = ../WasteDashboardView.swift; sourceTree = SOURCE_ROOT; };
 		23CCF2743022449F009F42DF /* WasteFootprintCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WasteFootprintCalculator.swift; path = ../WasteFootprintCalculator.swift; sourceTree = SOURCE_ROOT; };
 		23CCF2753022449F009F42DF /* WasteModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WasteModels.swift; path = ../WasteModels.swift; sourceTree = SOURCE_ROOT; };
@@ -96,6 +102,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				23C33F0A30236C85008CEE85 /* FirebaseAuth in Frameworks */,
+				23C33F0C30236C85008CEE85 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -121,6 +129,8 @@
 				23A1773C30223F62005DF211 /* WaterFootprintCalculator.swift */,
 				23A1773D30223F62005DF211 /* WaterModels.swift */,
 				23A1773E30223F62005DF211 /* WaterQuestionnaireView.swift */,
+				23C33F0D302371D7008CEE85 /* GoogleService-Info-3.plist */,
+				23C33F0F3023734E008CEE85 /* CarbonAuthService.swift */,
 				23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */,
 				23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */,
 				23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */,
@@ -200,6 +210,8 @@
 			);
 			name = CARBONUXIS;
 			packageProductDependencies = (
+				23C33F0930236C85008CEE85 /* FirebaseAuth */,
+				23C33F0B30236C85008CEE85 /* FirebaseFirestore */,
 			);
 			productName = CARBONUXIS;
 			productReference = 23B431CE3022107C0006F571 /* CARBONUXIS.app */;
@@ -229,6 +241,9 @@
 			);
 			mainGroup = 23B431C53022107C0006F571;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				23C33F0830236C85008CEE85 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 23B431CF3022107C0006F571 /* Products */;
 			projectDirPath = "";
@@ -244,6 +259,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				23C33F0E302371D7008CEE85 /* GoogleService-Info-3.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -272,6 +288,7 @@
 				23A1773830221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift in Sources */,
 				23A1773930221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift in Sources */,
 				23B431E93022123E0006F571 /* EmissionsEvolutionChart.swift in Sources */,
+				23C33F103023734E008CEE85 /* CarbonAuthService.swift in Sources */,
 				23B431EA3022123E0006F571 /* CarbonSourcesChart.swift in Sources */,
 				23C33F07302363B8008CEE85 /* TempReportCleanup.swift in Sources */,
 				234861D5302299FC00AE1F71 /* CarbonBusinessWaterWasteCalculator.swift in Sources */,
@@ -506,6 +523,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		23C33F0830236C85008CEE85 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.17.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		23C33F0930236C85008CEE85 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 23C33F0830236C85008CEE85 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		23C33F0B30236C85008CEE85 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 23C33F0830236C85008CEE85 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 23B431C63022107C0006F571 /* Project object */;
 }
