@@ -12,6 +12,7 @@
 		234861D5302299FC00AE1F71 /* CarbonBusinessWaterWasteCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 234861D4302299FC00AE1F71 /* CarbonBusinessWaterWasteCalculator.swift */; };
 		234861D730229A1300AE1F71 /* CarbonBusinessHomeTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 234861D630229A1300AE1F71 /* CarbonBusinessHomeTabView.swift */; };
 		234861D930229A2C00AE1F71 /* CarbonProfileSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 234861D830229A2C00AE1F71 /* CarbonProfileSetupView.swift */; };
+		239FB55A3023767D00078582 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 239FB5593023767D00078582 /* GoogleService-Info.plist */; };
 		23A1773730221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */; };
 		23A1773830221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */; };
 		23A1773930221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */; };
@@ -39,13 +40,13 @@
 		23C33F07302363B8008CEE85 /* TempReportCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23C33F06302363B8008CEE85 /* TempReportCleanup.swift */; };
 		23C33F0A30236C85008CEE85 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 23C33F0930236C85008CEE85 /* FirebaseAuth */; };
 		23C33F0C30236C85008CEE85 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 23C33F0B30236C85008CEE85 /* FirebaseFirestore */; };
-		23C33F0E302371D7008CEE85 /* GoogleService-Info-3.plist in Resources */ = {isa = PBXBuildFile; fileRef = 23C33F0D302371D7008CEE85 /* GoogleService-Info-3.plist */; };
 		23C33F103023734E008CEE85 /* CarbonAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23C33F0F3023734E008CEE85 /* CarbonAuthService.swift */; };
 		23CCF2773022449F009F42DF /* WasteDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CCF2733022449F009F42DF /* WasteDashboardView.swift */; };
 		23CCF2783022449F009F42DF /* WasteModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CCF2753022449F009F42DF /* WasteModels.swift */; };
 		23CCF2793022449F009F42DF /* WasteFootprintCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CCF2743022449F009F42DF /* WasteFootprintCalculator.swift */; };
 		23CCF27A3022449F009F42DF /* WasteQuestionnaireView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CCF2763022449F009F42DF /* WasteQuestionnaireView.swift */; };
 		23CCF27C302249AA009F42DF /* CarbonReportVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CCF27B302249AA009F42DF /* CarbonReportVerification.swift */; };
+		23FB42E63023ACC400D7F737 /* CarbonEmailVerifyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23FB42E53023ACC400D7F737 /* CarbonEmailVerifyView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -54,6 +55,7 @@
 		234861D4302299FC00AE1F71 /* CarbonBusinessWaterWasteCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessWaterWasteCalculator.swift; path = ../CarbonBusinessWaterWasteCalculator.swift; sourceTree = SOURCE_ROOT; };
 		234861D630229A1300AE1F71 /* CarbonBusinessHomeTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessHomeTabView.swift; path = ../CarbonBusinessHomeTabView.swift; sourceTree = SOURCE_ROOT; };
 		234861D830229A2C00AE1F71 /* CarbonProfileSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonProfileSetupView.swift; path = ../CarbonProfileSetupView.swift; sourceTree = SOURCE_ROOT; };
+		239FB5593023767D00078582 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessFootprintCalculator.swift; path = ../CarbonBusinessFootprintCalculator.swift; sourceTree = SOURCE_ROOT; };
 		23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessQuestionnaireModels.swift; path = ../CarbonBusinessQuestionnaireModels.swift; sourceTree = SOURCE_ROOT; };
 		23A1773630221EFE005DF211 /* CarbonBusinessQuestionnaireView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonBusinessQuestionnaireView.swift; path = ../CarbonBusinessQuestionnaireView.swift; sourceTree = SOURCE_ROOT; };
@@ -80,13 +82,13 @@
 		23B4320230221B820006F571 /* CarbonUserMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonUserMode.swift; path = ../CarbonUserMode.swift; sourceTree = SOURCE_ROOT; };
 		23B4320330221B820006F571 /* CarbonWelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonWelcomeView.swift; path = ../CarbonWelcomeView.swift; sourceTree = SOURCE_ROOT; };
 		23C33F06302363B8008CEE85 /* TempReportCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TempReportCleanup.swift; path = ../Reports/TempReportCleanup.swift; sourceTree = SOURCE_ROOT; };
-		23C33F0D302371D7008CEE85 /* GoogleService-Info-3.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-3.plist"; sourceTree = "<group>"; };
 		23C33F0F3023734E008CEE85 /* CarbonAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonAuthService.swift; path = ../CarbonAuthService.swift; sourceTree = SOURCE_ROOT; };
 		23CCF2733022449F009F42DF /* WasteDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WasteDashboardView.swift; path = ../WasteDashboardView.swift; sourceTree = SOURCE_ROOT; };
 		23CCF2743022449F009F42DF /* WasteFootprintCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WasteFootprintCalculator.swift; path = ../WasteFootprintCalculator.swift; sourceTree = SOURCE_ROOT; };
 		23CCF2753022449F009F42DF /* WasteModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WasteModels.swift; path = ../WasteModels.swift; sourceTree = SOURCE_ROOT; };
 		23CCF2763022449F009F42DF /* WasteQuestionnaireView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WasteQuestionnaireView.swift; path = ../WasteQuestionnaireView.swift; sourceTree = SOURCE_ROOT; };
 		23CCF27B302249AA009F42DF /* CarbonReportVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonReportVerification.swift; path = ../CarbonReportVerification.swift; sourceTree = SOURCE_ROOT; };
+		23FB42E53023ACC400D7F737 /* CarbonEmailVerifyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CarbonEmailVerifyView.swift; path = ../CarbonEmailVerifyView.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -129,7 +131,6 @@
 				23A1773C30223F62005DF211 /* WaterFootprintCalculator.swift */,
 				23A1773D30223F62005DF211 /* WaterModels.swift */,
 				23A1773E30223F62005DF211 /* WaterQuestionnaireView.swift */,
-				23C33F0D302371D7008CEE85 /* GoogleService-Info-3.plist */,
 				23C33F0F3023734E008CEE85 /* CarbonAuthService.swift */,
 				23A1773430221EFE005DF211 /* CarbonBusinessFootprintCalculator.swift */,
 				23A1773530221EFE005DF211 /* CarbonBusinessQuestionnaireModels.swift */,
@@ -146,6 +147,8 @@
 				23B431E43022123E0006F571 /* Design */,
 				23B431D03022107C0006F571 /* CARBONUXIS */,
 				23B431CF3022107C0006F571 /* Products */,
+				239FB5593023767D00078582 /* GoogleService-Info.plist */,
+				23FB42E53023ACC400D7F737 /* CarbonEmailVerifyView.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -259,7 +262,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				23C33F0E302371D7008CEE85 /* GoogleService-Info-3.plist in Resources */,
+				239FB55A3023767D00078582 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -277,6 +280,7 @@
 				23B431F2302213830006F571 /* CarbonRootView.swift in Sources */,
 				23B431FD3022168B0006F571 /* CarbonReportGenerator.swift in Sources */,
 				23B4320530221B820006F571 /* CarbonUserMode.swift in Sources */,
+				23FB42E63023ACC400D7F737 /* CarbonEmailVerifyView.swift in Sources */,
 				23B4320630221B820006F571 /* CarbonWelcomeView.swift in Sources */,
 				23B431FE3022168B0006F571 /* ShareSheet.swift in Sources */,
 				23B431F3302213830006F571 /* CarbonDashboardModels.swift in Sources */,

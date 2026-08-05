@@ -15,6 +15,7 @@ struct CarbonDashboardView: View {
     var onOpenSettings: (() -> Void)? = nil
 
     @State private var pdfURL: IdentifiableURL?
+    @State private var isShowingEmailVerify = false
 
     var body: some View {
         NavigationStack {
@@ -52,11 +53,18 @@ struct CarbonDashboardView: View {
         .sheet(item: $pdfURL) { identifiable in
             ShareSheet(items: [identifiable.url])
         }
+        .sheet(isPresented: $isShowingEmailVerify) {
+            CarbonEmailVerifyView { generateAndShare() }
+        }
     }
 
     private var generateReportButton: some View {
         Button {
-            generateAndShare()
+            if CarbonAuthService.isAnonymous {
+                isShowingEmailVerify = true
+            } else {
+                generateAndShare()
+            }
         } label: {
             HStack {
                 Image(systemName: "doc.badge.arrow.up")
