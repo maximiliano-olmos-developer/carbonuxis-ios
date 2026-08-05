@@ -85,7 +85,9 @@ struct WaterDashboardView: View {
                 ])
             }
         } catch {
+            #if DEBUG
             print("Failed to write Water report PDF: \(error)")
+            #endif
         }
     }
 

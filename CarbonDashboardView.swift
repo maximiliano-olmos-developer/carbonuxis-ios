@@ -88,7 +88,9 @@ struct CarbonDashboardView: View {
                 ])
             }
         } catch {
+            #if DEBUG
             print("Failed to write Carbon report PDF: \(error)")
+            #endif
         }
     }
 }

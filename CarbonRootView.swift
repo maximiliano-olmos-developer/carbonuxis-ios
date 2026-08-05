@@ -58,7 +58,10 @@ struct CarbonRootView: View {
                     .transition(.opacity)
             }
         }
-        .onAppear { syncResults() }
+        .onAppear {
+            TempReportCleanup.removeStaleReports()
+            syncResults()
+        }
         .sheet(isPresented: $isShowingSettings) {
             if let mode {
                 CarbonSettingsView(
@@ -332,10 +335,6 @@ private struct CarbonProfileStore {
         return try? Data(contentsOf: photoFileURL())
     }
 
-    /// Photos live in Documents (a real file), not UserDefaults - Apple
-    /// explicitly discourages storing blobs of more than a few KB in the
-    /// plist-backed UserDefaults store. Only a "photo exists" flag lives
-    /// there now.
     private static func photoFileURL() -> URL {
         FileManager.default
             .urls(for: .documentDirectory, in: .userDomainMask)[0]

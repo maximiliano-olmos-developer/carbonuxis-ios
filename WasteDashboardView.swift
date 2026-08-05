@@ -85,7 +85,9 @@ struct WasteDashboardView: View {
                 ])
             }
         } catch {
+            #if DEBUG
             print("Failed to write Waste report PDF: \(error)")
+            #endif
         }
     }
 
