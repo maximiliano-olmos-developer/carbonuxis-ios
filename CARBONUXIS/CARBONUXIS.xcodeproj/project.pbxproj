@@ -203,6 +203,7 @@
 				23B431CA3022107C0006F571 /* Sources */,
 				23B431CB3022107C0006F571 /* Frameworks */,
 				23B431CC3022107C0006F571 /* Resources */,
+				23EF058F302498AF00923372 /* Generate Firebase dSYMs */,
 			);
 			buildRules = (
 			);
@@ -267,6 +268,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		23EF058F302498AF00923372 /* Generate Firebase dSYMs */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Generate Firebase dSYMs";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "find \"${DWARF_DSYM_FOLDER_PATH}\" -maxdepth 0 -type d 2>/dev/null\n\nfor FRAMEWORK in \"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}\"/*.framework; do\n  if [ -d \"$FRAMEWORK\" ]; then\n    FRAMEWORK_NAME=$(basename \"$FRAMEWORK\" .framework)\n    FRAMEWORK_BINARY=\"$FRAMEWORK/$FRAMEWORK_NAME\"\n    if [ -f \"$FRAMEWORK_BINARY\" ]; then\n      echo \"Generating dSYM for $FRAMEWORK_NAME\"\n      dsymutil \"$FRAMEWORK_BINARY\" -o \"${DWARF_DSYM_FOLDER_PATH}/${FRAMEWORK_NAME}.framework.dSYM\"\n    fi\n  fi\ndone\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		23B431CA3022107C0006F571 /* Sources */ = {
@@ -459,7 +482,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = enodeus.CARBONUXIS;
+				PRODUCT_BUNDLE_IDENTIFIER = com.enodeus.carbonuxis;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -493,7 +516,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = enodeus.CARBONUXIS;
+				PRODUCT_BUNDLE_IDENTIFIER = com.enodeus.carbonuxis;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;

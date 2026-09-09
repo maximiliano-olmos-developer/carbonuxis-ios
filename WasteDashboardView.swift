@@ -12,7 +12,6 @@ struct WasteDashboardView: View {
     var onOpenSettings: (() -> Void)? = nil
 
     @State private var pdfURL: IdentifiableURL?
-    @State private var isShowingEmailVerify = false
 
     var body: some View {
         NavigationStack {
@@ -50,22 +49,11 @@ struct WasteDashboardView: View {
         .sheet(item: $pdfURL) { identifiable in
             ShareSheet(items: [identifiable.url])
         }
-        .sheet(isPresented: $isShowingEmailVerify, onDismiss: {
-            if !CarbonAuthService.isAnonymous {
-                generateAndShare()
-            }
-        }) {
-            CarbonEmailVerifyView()
-        }
     }
 
     private var generateReportButton: some View {
         Button {
-            if CarbonAuthService.isAnonymous {
-                isShowingEmailVerify = true
-            } else {
-                generateAndShare()
-            }
+            generateAndShare()
         } label: {
             HStack {
                 Image(systemName: "doc.badge.arrow.up")

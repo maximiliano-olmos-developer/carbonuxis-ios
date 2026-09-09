@@ -2,17 +2,29 @@
 //  CarbonReportVerification.swift
 //  Carbonuxis
 //
-//  Generates the unique, verifiable ID every Carbonuxis report carries —
-//  same pattern as ENODEUS Reports (ENR-2026-000001): a module prefix,
-//  the year, and a unique code, resolvable at enodeus.ch/verify.
+//  Generates the unique, verifiable ID every Carbonuxis report carries, and
+//  registers it in the same Firestore "inspectionReports" collection that
+//  ENODEUS's ReportVerificationService.swift writes to - so enodeus.ch/verify.html
+//  resolves Carbonuxis codes exactly like ENODEUS ones. Schema matched field
+//  for field against that file.
 //
 
 import Foundation
+import FirebaseFirestore
+import FirebaseAuth
 
 enum CarbonReportModule: String {
     case carbon = "CAR"
     case water  = "WTR"
     case waste  = "WST"
+
+    var firestoreModuleLabel: String {
+        switch self {
+        case .carbon: return "Carbon Footprint"
+        case .water:  return "Water Footprint"
+        case .waste:  return "Waste Footprint"
+        }
+    }
 
     var displayName: String {
         switch self {
@@ -29,13 +41,11 @@ struct ReportVerification {
     let generatedAt: Date
 
     var verifyURLString: String {
-        "https://enodeus.ch/verify?id=\(code)"
+        "https://www.enodeus.ch/verify.html?code=\(code)"
     }
 }
 
 enum CarbonReportVerificationGenerator {
-    /// Format: {MODULE}-{YEAR}-{6-char code}, e.g. CAR-2026-A3F9K1.
-    /// Excludes visually ambiguous characters (0/O, 1/I) from the code.
     static func generate(module: CarbonReportModule) -> ReportVerification {
         let year = Calendar.current.component(.year, from: Date())
         let code = "\(module.rawValue)-\(year)-\(randomCode(length: 6))"
@@ -48,42 +58,44 @@ enum CarbonReportVerificationGenerator {
     }
 }
 
-// MARK: - Registration
-
 protocol CarbonReportVerificationRegistering {
     func register(_ verification: ReportVerification, summary: [String: Any]) async
 }
 
-/// STUB — wires to the same ENODEUS Verify backend that
-/// `ReportVerificationService.swift` already uses in the ENODEUS iOS app.
-///
-/// To make this real, three things need to happen:
-///
-/// 1. Add the Firebase SDK to this Xcode project (File → Add Package
-///    Dependencies → https://github.com/firebase/firebase-ios-sdk),
-///    selecting the FirebaseFirestore product — same as ENODEUS.
-/// 2. Add this app (or reuse the ENODEUS one) in the Firebase console, and
-///    drop the resulting GoogleService-Info.plist into this project.
-///    Call FirebaseApp.configure() from CARBONUXISApp.init().
-/// 3. Confirm the exact Firestore collection name and field names that
-///    enodeus.ch/verify reads — paste ReportVerificationService.swift from
-///    the ENODEUS project here and this stub gets replaced with a real
-///    Firestore write matching that schema exactly.
 struct ENODEUSReportVerificationService: CarbonReportVerificationRegistering {
-    func register(_ verification: ReportVerification, summary: [String: Any]) async {
-        // TODO: replace with the real write once the schema is confirmed, e.g.:
-        //
-        // try? await Firestore.firestore()
-        //     .collection("inspectionReports")
-        //     .document(verification.code)
-        //     .setData([
-        //         "module": verification.module.rawValue,
-        //         "generatedAt": verification.generatedAt,
-        //         "summary": summary,
-        //     ])
+    private let db = Firestore.firestore()
 
-        #if DEBUG
-        print("📋 [Stub] Would register report \(verification.code) (\(verification.module.displayName)) with ENODEUS Verify.")
-        #endif
+    func register(_ verification: ReportVerification, summary: [String: Any]) async {
+        guard let uid = Auth.auth().currentUser?.uid else {
+            #if DEBUG
+            print("ENODEUSReportVerificationService: no authenticated user yet, skipping registration for \(verification.code)")
+            #endif
+            return
+        }
+
+        let data: [String: Any] = [
+            "assetCode": verification.code,
+            "reportID": verification.code,
+            "module": verification.module.firestoreModuleLabel,
+            "status": "ACTIVE",
+            "inspectorUID": uid,
+            "createdAt": FieldValue.serverTimestamp(),
+        ]
+
+        do {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                db.collection("inspectionReports").document(verification.code).setData(data, merge: true) { error in
+                    if let error {
+                        continuation.resume(throwing: error)
+                    } else {
+                        continuation.resume()
+                    }
+                }
+            }
+        } catch {
+            #if DEBUG
+            print("ENODEUSReportVerificationService: failed to register \(verification.code) - \(error.localizedDescription)")
+            #endif
+        }
     }
 }
