@@ -1,5 +1,5 @@
 from enodeus_common import BADGES, LINKS
-SPEC = dict(main="en", ui="docs/assets/ui", title=["CARBONUXIS"], private=True, org="ENODEUS", focus="xMinYMid",
+SPEC = dict(appstore="https://apps.apple.com/de/app/carbonuxis/id6798267042", main="en", ui="docs/assets/ui", title=["CARBONUXIS"], private=True, org="ENODEUS", focus="xMinYMid",
  imgs=["docs/assets/carbonuxis-web.jpg", "docs/assets/carbonuxis-logo.jpg", "docs/assets/enodeus-verify.jpg"],
  gallery=["docs/assets/carbonuxis-web.jpg", "docs/assets/enodeus-verify.jpg", "docs/assets/appstore.jpg"],
  badges=BADGES, stat_vals=["3", "2", "GHG", "PDF"], foot_img="docs/assets/carbonuxis-icon.png", foot_w=110,

@@ -100,22 +100,30 @@ def build(S, l):
     H(2, "a-feat"); n = len(t["cards"])
     a("<table>\n" + "".join("<tr>" + "".join(f'<td width="50%"><img src="{U}feature-{l}-{j+1}.svg" width="100%"></td>' for j in (r, r + 1) if j < n) + "</tr>\n" for r in range(0, n, 2)) + "</table>\n")
     H(3, "a-how"); a(f'<img src="{U}pipeline-{l}.svg" alt="pipeline" width="100%">\n\n')
-    m = t["mer"]
-    a("```mermaid\nflowchart LR\n" + "\n".join(f'  N{i}["{x}"]' for i, x in enumerate(m)) + "\n  " + " --> ".join(f"N{i}" for i in range(len(m))) + "\n" +
+    for blk in t.get("extra", []):
+        a(blk.strip() + "\n\n")
+    if t.get("mermaid"):
+        a("```mermaid\n" + t["mermaid"].strip() + "\n```\n")
+    m = t.get("mer") or []
+    if m: a("```mermaid\nflowchart LR\n" + "\n".join(f'  N{i}["{x}"]' for i, x in enumerate(m)) + "\n  " + " --> ".join(f"N{i}" for i in range(len(m))) + "\n" +
       "\n".join(f"  style N{i} fill:#0B1B3F,color:#fff,stroke:{['#00D9FF', '#873DFF', '#FFB52E', '#FF6B47', '#2BFF88', '#00D9FF', '#873DFF'][i % 7]}" for i in range(len(m))) + "\n```\n")
     if S.get("gallery"):
         H(4, "a-gal"); g = S["gallery"]
         a("<table>\n" + "".join("<tr>" + "".join(f'<td width="50%"><img src="{g[j]}" alt="{t["gal"][j]}"><br><sub><b>{t["gal"][j]}</b></sub></td>' for j in (r, r + 1) if j < len(g)) + "</tr>\n" for r in range(0, len(g), 2)) + "</table>\n")
     H(5, "a-stack"); a('<p align="center">\n' + "\n".join(f'<img src="{K.badge(n_, mm, col, lg)}" alt="{n_}">' for n_, mm, col, lg in S["stack"]) + "\n</p>\n")
     H(6); a(("```bash\n" + S["cmd"] + "\n```\n\n" if S.get("cmd") else "") + "\n".join(f"{i+1}. {s}" for i, s in enumerate(t["steps"])) + "\n")
-    H(7); a("\n".join(f"- [{t['links'][i]}]({u})" for i, (u, *_r) in enumerate(S["badges"])) + "\n")
-    H(8, "a-lic"); a(c["lic"].format(me=ME, org=S.get("org", "Island Crew Marketing"), mail=S.get("mail", "hola@islandcrew.es")) + ("\n\n> 🔒 " + c["priv"] if S.get("private") else "") + "\n")
+    if S.get("badges"): H(7); a("\n".join(f"- [{t['links'][i]}]({u})" for i, (u, *_r) in enumerate(S["badges"])) + "\n")
+    H(8, "a-lic"); a(t["lic"].format(me=ME) if t.get("lic") else c["lic"].format(me=ME, org=S.get("org", "Island Crew Marketing"), mail=S.get("mail", "hola@islandcrew.es")) + ("\n\n> 🔒 " + c["priv"] if S.get("private") else "") + "\n")
     foot = f'<img src="{S["foot_img"]}" width="{S.get("foot_w", 160)}" alt="{" ".join(S["title"])}">\n\n' if S.get("foot_img") else ""
     a(f'\n<img src="{U}pulse.svg" alt="" width="100%">\n\n<div align="center">\n\n{foot}{c["by"]} **{ME}** · {S.get("org", "Island Crew Marketing")}<br>\n**{S.get("mail", "hola@islandcrew.es")}** · <b>{c["made"]}</b>\n\n</div>\n')
     return "".join(o)
 
 
 def run(S):
+    if S.get("appstore") and not any(b[0] == S["appstore"] for b in S.get("badges", [])):
+        S["badges"] = list(S.get("badges", [])) + [(S["appstore"], "App Store", "0D96F6", "apple")]
+        for t in S["t"].values():
+            t["links"] = list(t["links"]) + ["App Store"]
     svgs(S)
     for l, _ in LANGS:
         open(fname(S, l), "w", encoding="utf-8").write(build(S, l))

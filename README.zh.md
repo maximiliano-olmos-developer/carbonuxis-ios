@@ -8,7 +8,7 @@
 
 <h3>Carbonuxis 是 ENODEUS 套件的第二款应用：碳足迹、水足迹与废弃物足迹追踪——天生可验证。</h3>
 
-<a href="https://enodeus.ch"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-enodeus.ch-FFB52E?style=for-the-badge&labelColor=07132D" alt="官网"></a> <a href="https://enodeus.ch/verify.html"><img src="https://img.shields.io/badge/%E9%AA%8C%E8%AF%81%E6%96%87%E6%A1%A3-verify-2BFF88?style=for-the-badge&labelColor=07132D" alt="验证文档"></a>
+<a href="https://enodeus.ch"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-enodeus.ch-FFB52E?style=for-the-badge&labelColor=07132D" alt="官网"></a> <a href="https://enodeus.ch/verify.html"><img src="https://img.shields.io/badge/%E9%AA%8C%E8%AF%81%E6%96%87%E6%A1%A3-verify-2BFF88?style=for-the-badge&labelColor=07132D" alt="验证文档"></a> <a href="https://apps.apple.com/de/app/carbonuxis/id6798267042"><img src="https://img.shields.io/badge/App%20Store-App%20Store-0D96F6?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="App Store"></a>
 
 <img src="docs/assets/ui/ticker-zh.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -105,6 +105,7 @@ open CARBONUXIS/CARBONUXIS.xcodeproj
 
 - [官网](https://enodeus.ch)
 - [验证文档](https://enodeus.ch/verify.html)
+- [App Store](https://apps.apple.com/de/app/carbonuxis/id6798267042)
 
 <a id="a-lic"></a>
 

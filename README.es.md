@@ -8,7 +8,7 @@
 
 <h3>Carbonuxis, la segunda app de la suite ENODEUS: huella de carbono, agua y residuos, verificable por diseño.</h3>
 
-<a href="https://enodeus.ch"><img src="https://img.shields.io/badge/Web-enodeus.ch-FFB52E?style=for-the-badge&labelColor=07132D" alt="Web"></a> <a href="https://enodeus.ch/verify.html"><img src="https://img.shields.io/badge/Verificar%20un%20documento-verify-2BFF88?style=for-the-badge&labelColor=07132D" alt="Verificar un documento"></a>
+<a href="https://enodeus.ch"><img src="https://img.shields.io/badge/Web-enodeus.ch-FFB52E?style=for-the-badge&labelColor=07132D" alt="Web"></a> <a href="https://enodeus.ch/verify.html"><img src="https://img.shields.io/badge/Verificar%20un%20documento-verify-2BFF88?style=for-the-badge&labelColor=07132D" alt="Verificar un documento"></a> <a href="https://apps.apple.com/de/app/carbonuxis/id6798267042"><img src="https://img.shields.io/badge/App%20Store-App%20Store-0D96F6?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="App Store"></a>
 
 <img src="docs/assets/ui/ticker-es.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -105,6 +105,7 @@ open CARBONUXIS/CARBONUXIS.xcodeproj
 
 - [Web](https://enodeus.ch)
 - [Verificar un documento](https://enodeus.ch/verify.html)
+- [App Store](https://apps.apple.com/de/app/carbonuxis/id6798267042)
 
 <a id="a-lic"></a>
 

@@ -8,7 +8,7 @@
 
 <h3>Carbonuxis — второе приложение пакета ENODEUS: углеродный, водный и мусорный след, проверяемые по замыслу.</h3>
 
-<a href="https://enodeus.ch"><img src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-enodeus.ch-FFB52E?style=for-the-badge&labelColor=07132D" alt="Сайт"></a> <a href="https://enodeus.ch/verify.html"><img src="https://img.shields.io/badge/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82-verify-2BFF88?style=for-the-badge&labelColor=07132D" alt="Проверить документ"></a>
+<a href="https://enodeus.ch"><img src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-enodeus.ch-FFB52E?style=for-the-badge&labelColor=07132D" alt="Сайт"></a> <a href="https://enodeus.ch/verify.html"><img src="https://img.shields.io/badge/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82-verify-2BFF88?style=for-the-badge&labelColor=07132D" alt="Проверить документ"></a> <a href="https://apps.apple.com/de/app/carbonuxis/id6798267042"><img src="https://img.shields.io/badge/App%20Store-App%20Store-0D96F6?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="App Store"></a>
 
 <img src="docs/assets/ui/ticker-ru.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -105,6 +105,7 @@ open CARBONUXIS/CARBONUXIS.xcodeproj
 
 - [Сайт](https://enodeus.ch)
 - [Проверить документ](https://enodeus.ch/verify.html)
+- [App Store](https://apps.apple.com/de/app/carbonuxis/id6798267042)
 
 <a id="a-lic"></a>
 
