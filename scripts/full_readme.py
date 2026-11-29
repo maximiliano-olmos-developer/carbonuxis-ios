@@ -97,6 +97,7 @@ def build(S, l):
         a(" ".join(f'<a href="{u}"><img src="{K.badge(t["links"][i], v, col, logo)}" alt="{t["links"][i]}"></a>' for i, (u, v, col, logo) in enumerate(S["badges"])) + "\n\n")
     a(f'<img src="{U}ticker-{l}.svg" alt="status" width="100%">\n<img src="{U}pulse.svg" alt="" width="100%">\n\n</div>\n')
     H(1, "a-what"); a(t["what"] + f'\n\n<img src="{U}stats-{l}.svg" alt="stats" width="100%">\n')
+    if S.get("anim"): a(f'\n<div align="center"><img src="{S["anim"]}" alt="{" ".join(S["title"])}" width="100%"></div>\n')
     H(2, "a-feat"); n = len(t["cards"])
     a("<table>\n" + "".join("<tr>" + "".join(f'<td width="50%"><img src="{U}feature-{l}-{j+1}.svg" width="100%"></td>' for j in (r, r + 1) if j < n) + "</tr>\n" for r in range(0, n, 2)) + "</table>\n")
     H(3, "a-how"); a(f'<img src="{U}pipeline-{l}.svg" alt="pipeline" width="100%">\n\n')
@@ -120,6 +121,8 @@ def build(S, l):
 
 
 def run(S):
+    v = S["ui"].rsplit("/", 1)[0] + "/video.webp"
+    if not S.get("anim") and os.path.exists(v): S["anim"] = v
     if S.get("appstore") and not any(b[0] == S["appstore"] for b in S.get("badges", [])):
         S["badges"] = list(S.get("badges", [])) + [(S["appstore"], "App Store", "0D96F6", "apple")]
         for t in S["t"].values():

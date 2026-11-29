@@ -25,6 +25,8 @@ Carbonuxis 把 ENODEUS 仪表盘式的清晰带入可持续发展报告。个人
 
 <img src="docs/assets/ui/stats-zh.svg" alt="stats" width="100%">
 
+<div align="center"><img src="docs/assets/video.webp" alt="CARBONUXIS" width="100%"></div>
+
 <a id="a-feat"></a>
 
 <img src="docs/assets/ui/section-zh-2.svg" alt="功能" width="100%">

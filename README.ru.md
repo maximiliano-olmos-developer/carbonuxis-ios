@@ -25,6 +25,8 @@ Carbonuxis переносит ясность приборной панели ENO
 
 <img src="docs/assets/ui/stats-ru.svg" alt="stats" width="100%">
 
+<div align="center"><img src="docs/assets/video.webp" alt="CARBONUXIS" width="100%"></div>
+
 <a id="a-feat"></a>
 
 <img src="docs/assets/ui/section-ru-2.svg" alt="ФУНКЦИИ" width="100%">

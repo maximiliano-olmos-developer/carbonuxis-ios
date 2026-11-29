@@ -25,6 +25,8 @@ O Carbonuxis leva a clareza de painel de instrumentos do ENODEUS aos relatórios
 
 <img src="docs/assets/ui/stats-pt.svg" alt="stats" width="100%">
 
+<div align="center"><img src="docs/assets/video.webp" alt="CARBONUXIS" width="100%"></div>
+
 <a id="a-feat"></a>
 
 <img src="docs/assets/ui/section-pt-2.svg" alt="FUNÇÕES" width="100%">
